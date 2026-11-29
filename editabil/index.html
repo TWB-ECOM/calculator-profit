@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#122227">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Calculator Profit">
+  <meta name="description" content="Calculator de profit și ROI pentru ECOMASCEND ACADEMY. Completează prețurile și vezi imediat dacă oferta e bună.">
+  <title>Calculator Profit – ECOMASCEND ACADEMY</title>
+  <style>
+    :root {
+      --navy: #122227;
+      --navy-2: #1A333C;
+      --accent: #008FAD;
+      --accent-soft: #E6F2F4;
+      --bg: #E8EDF4;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #5A6B7D;
+      --line: #D7DEE8;
+      --green: #0F7B4A;
+      --green-bg: #E7F6EE;
+      --red: #B42318;
+      --red-bg: #FDECEC;
+      --shadow: 0 10px 28px rgba(18, 34, 39, 0.08);
+      --radius: 16px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body { padding-bottom: calc(24px + var(--safe-bottom)); }
+
+    .header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: calc(22px + var(--safe-top)) 20px 30px;
+    }
+
+    .header-inner { max-width: 520px; margin: 0 auto; }
+
+    .brand {
+      display: block;
+      margin: 0 0 16px;
+      max-width: 100%;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .header p {
+      margin-top: 10px;
+      color: #C5D4D6;
+      font-size: 15px;
+      max-width: 36em;
+    }
+
+    main {
+      max-width: 520px;
+      margin: -18px auto 0;
+      padding: 0 16px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 18px 18px;
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .steps { list-style: none; display: grid; gap: 12px; }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .steps .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .steps strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .steps span {
+      display: block;
+      margin-top: 2px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .vat-block { margin-bottom: 16px; }
+
+    .vat-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .vat-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #EEF2F7;
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .vat-options button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0 12px;
+    }
+
+    .vat-options button.is-active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .fields { display: grid; gap: 14px; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .mode-only.is-hidden { display: none; }
+
+    input[type="text"] {
+      width: 100%;
+      height: 54px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0 16px;
+      font-size: 18px;
+      font-weight: 550;
+      color: var(--text);
+      background: #F8FAFC;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="text"]::placeholder { color: #94A3B8; font-weight: 450; }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(0, 143, 173, 0.18);
+    }
+
+    .hint { margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .actions button, .btn-primary, .btn-secondary {
+      flex: 1 1 140px;
+      min-height: 48px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0 16px;
+    }
+
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover, .btn-primary:focus-visible { background: #0A1619; }
+    .btn-secondary { background: #fff; color: var(--navy); border: 1.5px solid var(--line); }
+    .btn-secondary:hover, .btn-secondary:focus-visible { background: var(--accent-soft); }
+
+    .fixed-note { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+
+    .eur-line {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--navy);
+      font-weight: 650;
+    }
+
+    .eur-line span {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .text-link {
+      display: none;
+      margin-top: 8px;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .text-link.is-visible { display: inline-block; }
+
+    .settings-group {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 6px 0 2px;
+    }
+
+    #rezultat { display: none; }
+    #rezultat.is-visible { display: block; }
+
+    .lead { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+
+    .metrics { display: grid; grid-template-columns: 1fr; gap: 8px; }
+
+    @media (min-width: 420px) {
+      .metrics { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .metric {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 12px 12px 11px;
+    }
+
+    .metric .value {
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .metric .label {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 550;
+    }
+
+    .verdict { margin: 14px 0 16px; border-radius: 12px; padding: 14px 14px 13px; }
+    .verdict.ok { background: var(--green-bg); color: var(--green); }
+    .verdict.bad { background: var(--red-bg); color: var(--red); }
+    .verdict .title { font-size: 16px; font-weight: 750; margin-bottom: 4px; }
+    .verdict p { font-size: 14px; line-height: 1.45; color: inherit; }
+
+    .offers { display: grid; gap: 10px; }
+
+    .offer {
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px 12px;
+    }
+
+    .offer.ok { border-color: var(--green); }
+    .offer.bad { border-color: var(--red); }
+
+    .offer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .offer-name { font-weight: 750; color: var(--navy); font-size: 15px; }
+    .offer-price { font-size: 14px; color: var(--muted); font-weight: 550; }
+    .offer-profit { margin-top: 4px; font-size: 18px; font-weight: 750; letter-spacing: -0.02em; }
+    .offer-meta { margin-top: 2px; font-size: 13px; color: var(--muted); }
+
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .offer.ok .badge { background: var(--green-bg); color: var(--green); }
+    .offer.bad .badge { background: var(--red-bg); color: var(--red); }
+
+    .thresholds { margin-top: 12px; font-size: 12px; color: var(--muted); }
+
+    footer {
+      max-width: 520px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #7A8796;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="32 22 378 70" width="442" height="82" role="img" aria-label="ECOMASCEND ACADEMY" xmlns="http://www.w3.org/2000/svg">
+    <polygon fill="#008FAD" points="42.84,82.00 66.02,40.47 78.03,61.00 84.07,52.59 104.37,82.00"/>
+    <polygon fill="#E6F4F7" points="66.02,40.47 64.70,48.80 68.50,55.00 71.50,51.40"/>
+    <path fill="#E6F2F4" d="M132.0 57.0V29.806640625H150.361328125V34.5546875H137.51171875V40.630859375H149.06640625V45.279296875H137.51171875V52.28515625H150.7265625V57.0Z"/>
+    <path fill="#E6F2F4" d="M154.0 43.38671875Q154.0 36.912109375 157.4365234375 33.060546875Q160.873046875 29.208984375 166.28515625 29.208984375Q169.904296875 29.208984375 172.52734375 31.1845703125Q175.150390625 33.16015625 176.37890625 36.1484375L171.630859375 37.67578125Q170.701171875 36.015625 169.47265625 34.986328125Q168.244140625 33.95703125 166.251953125 33.95703125Q163.23046875 33.95703125 161.4541015625 36.5302734375Q159.677734375 39.103515625 159.677734375 43.38671875Q159.677734375 47.736328125 161.470703125 50.3095703125Q163.263671875 52.8828125 166.251953125 52.8828125Q168.244140625 52.8828125 169.8212890625 51.587890625Q171.3984375 50.29296875 172.0625 48.466796875L177.04296875 50.02734375Q176.64453125 51.0234375 176.080078125 51.986328125Q175.515625 52.94921875 174.5693359375 53.9951171875Q173.623046875 55.041015625 172.4775390625 55.8212890625Q171.33203125 56.6015625 169.7216796875 57.099609375Q168.111328125 57.59765625 166.28515625 57.59765625Q160.97265625 57.59765625 157.486328125 53.8125Q154.0 50.02734375 154.0 43.38671875Z"/>
+    <path fill="#E6F2F4" d="M181.0 43.419921875Q181.0 37.01171875 184.2705078125 33.1103515625Q187.541015625 29.208984375 192.88671875 29.208984375Q198.232421875 29.208984375 201.5029296875 33.1103515625Q204.7734375 37.01171875 204.7734375 43.419921875Q204.7734375 49.828125 201.5029296875 53.712890625Q198.232421875 57.59765625 192.88671875 57.59765625Q187.5078125 57.59765625 184.25390625 53.712890625Q181.0 49.828125 181.0 43.419921875ZM186.7109375 43.419921875Q186.7109375 47.8359375 188.337890625 50.359375Q189.96484375 52.8828125 192.88671875 52.8828125Q195.80859375 52.8828125 197.435546875 50.3427734375Q199.0625 47.802734375 199.0625 43.419921875Q199.0625 39.0703125 197.435546875 36.513671875Q195.80859375 33.95703125 192.88671875 33.95703125Q189.96484375 33.95703125 188.337890625 36.513671875Q186.7109375 39.0703125 186.7109375 43.419921875Z"/>
+    <path fill="#E6F2F4" d="M210.0 57.0V29.806640625H216.640625L220.658203125 41.26171875Q221.123046875 42.623046875 221.853515625 45.0302734375Q222.583984375 47.4375 222.849609375 48.267578125H222.982421875Q224.775390625 42.7890625 225.306640625 41.26171875L229.224609375 29.806640625H235.8984375V57.0H230.419921875V46.5078125Q230.419921875 43.91796875 231.017578125 38.0078125H230.8515625L228.52734375 45.11328125L224.875 55.73828125H221.0234375L217.404296875 45.11328125L215.046875 37.94140625H214.84765625Q215.4453125 42.822265625 215.4453125 46.5078125V57.0Z"/>
+    <path fill="#008FAD" d="M253.09765625 46.474609375H259.9375L258.2109375 40.73046875Q257.181640625 37.27734375 256.6171875 35.185546875H256.41796875Q255.654296875 38.07421875 254.857421875 40.73046875ZM244.0 57.0 253.595703125 29.806640625H259.47265625L269.068359375 57.0H263.2578125L261.33203125 50.923828125H251.736328125L249.810546875 57.0Z"/>
+    <path fill="#008FAD" d="M272.0 50.791015625 276.78125 49.1640625Q277.64453125 50.7578125 279.4208984375 51.8203125Q281.197265625 52.8828125 283.123046875 52.8828125Q285.015625 52.8828125 286.1611328125 51.9697265625Q287.306640625 51.056640625 287.306640625 49.662109375Q287.306640625 48.068359375 286.01171875 47.1220703125Q284.716796875 46.17578125 282.193359375 45.3125Q278.275390625 44.017578125 276.947265625 43.3203125Q272.99609375 41.162109375 272.99609375 36.9453125Q272.99609375 33.4921875 275.751953125 31.3505859375Q278.5078125 29.208984375 282.82421875 29.208984375Q286.54296875 29.208984375 289.1162109375 30.9521484375Q291.689453125 32.6953125 292.91796875 35.451171875L288.26953125 36.978515625Q286.078125 33.95703125 282.791015625 33.95703125Q280.8984375 33.95703125 279.802734375 34.7705078125Q278.70703125 35.583984375 278.70703125 36.912109375Q278.70703125 37.4765625 278.873046875 37.94140625Q279.0390625 38.40625 279.5205078125 38.8046875Q280.001953125 39.203125 280.3505859375 39.46875Q280.69921875 39.734375 281.5458984375 40.06640625Q282.392578125 40.3984375 282.8076171875 40.5478515625Q283.22265625 40.697265625 284.3349609375 41.029296875Q285.447265625 41.361328125 285.8125 41.494140625Q287.306640625 41.9921875 288.4853515625 42.58984375Q289.6640625 43.1875 290.759765625 44.1005859375Q291.85546875 45.013671875 292.453125 46.375Q293.05078125 47.736328125 293.05078125 49.4296875Q293.05078125 53.314453125 290.1787109375 55.4560546875Q287.306640625 57.59765625 282.990234375 57.59765625Q279.23828125 57.59765625 276.283203125 55.771484375Q273.328125 53.9453125 272.0 50.791015625Z"/>
+    <path fill="#008FAD" d="M296.0 43.38671875Q296.0 36.912109375 299.4365234375 33.060546875Q302.873046875 29.208984375 308.28515625 29.208984375Q311.904296875 29.208984375 314.52734375 31.1845703125Q317.150390625 33.16015625 318.37890625 36.1484375L313.630859375 37.67578125Q312.701171875 36.015625 311.47265625 34.986328125Q310.244140625 33.95703125 308.251953125 33.95703125Q305.23046875 33.95703125 303.4541015625 36.5302734375Q301.677734375 39.103515625 301.677734375 43.38671875Q301.677734375 47.736328125 303.470703125 50.3095703125Q305.263671875 52.8828125 308.251953125 52.8828125Q310.244140625 52.8828125 311.8212890625 51.587890625Q313.3984375 50.29296875 314.0625 48.466796875L319.04296875 50.02734375Q318.64453125 51.0234375 318.080078125 51.986328125Q317.515625 52.94921875 316.5693359375 53.9951171875Q315.623046875 55.041015625 314.4775390625 55.8212890625Q313.33203125 56.6015625 311.7216796875 57.099609375Q310.111328125 57.59765625 308.28515625 57.59765625Q302.97265625 57.59765625 299.486328125 53.8125Q296.0 50.02734375 296.0 43.38671875Z"/>
+    <path fill="#008FAD" d="M324.0 57.0V29.806640625H342.361328125V34.5546875H329.51171875V40.630859375H341.06640625V45.279296875H329.51171875V52.28515625H342.7265625V57.0Z"/>
+    <path fill="#008FAD" d="M346.0 57.0V29.806640625H351.611328125L358.75 43.287109375L361.572265625 48.666015625H361.705078125Q361.173828125 45.013671875 361.173828125 40.73046875V29.806640625H366.685546875V57.0H361.107421875L354.001953125 44.017578125L351.080078125 38.2734375H350.9140625Q351.51171875 42.357421875 351.51171875 46.2421875V57.0Z"/>
+    <path fill="#008FAD" d="M374.0 57.0V29.806640625H382.5Q388.841796875 29.806640625 392.162109375 33.3427734375Q395.482421875 36.87890625 395.482421875 43.38671875Q395.482421875 45.478515625 395.1337890625 47.3046875Q394.78515625 49.130859375 393.8720703125 50.95703125Q392.958984375 52.783203125 391.5478515625 54.078125Q390.13671875 55.373046875 387.8125 56.1865234375Q385.48828125 57.0 382.5 57.0ZM379.51171875 52.3515625H381.96875Q385.853515625 52.3515625 387.779296875 50.2265625Q389.705078125 48.1015625 389.705078125 43.38671875Q389.705078125 38.5390625 387.712890625 36.513671875Q385.720703125 34.48828125 382.03515625 34.48828125H379.51171875Z"/>
+    <path fill="#919FA2" d="M134.4033203125 80.2353515625H138.8359375L137.4912109375 76.30078125Q137.3916015625 76.001953125 137.10107421875 75.1220703125Q136.810546875 74.2421875 136.677734375 73.84375H136.578125Q136.4619140625 74.208984375 136.17138671875 75.072265625Q135.880859375 75.935546875 135.7646484375 76.30078125ZM131.0 85.0 135.681640625 72.3330078125H137.57421875L142.2392578125 85.0H140.49609375L139.30078125 81.5302734375H133.955078125L132.7431640625 85.0Z"/>
+    <path fill="#919FA2" d="M149.0 78.6748046875Q149.0 75.603515625 150.51904296875 73.81884765625Q152.0380859375 72.0341796875 154.478515625 72.0341796875Q156.005859375 72.0341796875 157.0849609375 72.87255859375Q158.1640625 73.7109375 158.6953125 74.90625L157.3173828125 75.37109375Q156.205078125 73.412109375 154.4453125 73.412109375Q152.7021484375 73.412109375 151.68115234375 74.84814453125Q150.66015625 76.2841796875 150.66015625 78.6748046875Q150.66015625 81.0986328125 151.69775390625 82.50146484375Q152.7353515625 83.904296875 154.4453125 83.904296875Q155.541015625 83.904296875 156.36279296875 83.28173828125Q157.1845703125 82.6591796875 157.5830078125 81.74609375L159.02734375 82.2109375Q158.7783203125 82.775390625 158.40478515625 83.2734375Q158.03125 83.771484375 157.4833984375 84.2529296875Q156.935546875 84.734375 156.16357421875 85.0166015625Q155.3916015625 85.298828125 154.478515625 85.298828125Q152.0712890625 85.298828125 150.53564453125 83.5390625Q149.0 81.779296875 149.0 78.6748046875Z"/>
+    <path fill="#919FA2" d="M171.4033203125 80.2353515625H175.8359375L174.4912109375 76.30078125Q174.3916015625 76.001953125 174.10107421875 75.1220703125Q173.810546875 74.2421875 173.677734375 73.84375H173.578125Q173.4619140625 74.208984375 173.17138671875 75.072265625Q172.880859375 75.935546875 172.7646484375 76.30078125ZM168.0 85.0 172.681640625 72.3330078125H174.57421875L179.2392578125 85.0H177.49609375L176.30078125 81.5302734375H170.955078125L169.7431640625 85.0Z"/>
+    <path fill="#919FA2" d="M186.0 85.0V72.3330078125H189.5361328125Q192.30859375 72.3330078125 193.87744140625 73.9599609375Q195.4462890625 75.5869140625 195.4462890625 78.6748046875Q195.4462890625 81.5634765625 193.9521484375 83.28173828125Q192.4580078125 85.0 189.5029296875 85.0ZM187.6103515625 83.638671875H189.287109375Q191.3955078125 83.638671875 192.5908203125 82.45166015625Q193.7861328125 81.2646484375 193.7861328125 78.6748046875Q193.7861328125 73.7109375 189.3203125 73.7109375H187.6103515625Z"/>
+    <path fill="#919FA2" d="M205.0 85.0V72.3330078125H213.0517578125V73.7109375H206.6103515625V77.7783203125H212.4208984375V79.123046875H206.6103515625V83.6220703125H213.201171875V85.0Z"/>
+    <path fill="#919FA2" d="M222.0 85.0V72.3330078125H224.0419921875L226.6318359375 78.82421875Q226.8974609375 79.521484375 227.3125 80.70849609375Q227.7275390625 81.8955078125 227.7939453125 82.0615234375H227.8603515625Q227.943359375 81.8125 229.072265625 78.82421875L231.62890625 72.3330078125H233.7041015625V85.0H232.09375V78.326171875Q232.09375 76.732421875 232.2763671875 74.474609375H232.2099609375L231.4794921875 76.5L228.5078125 84.13671875H227.1962890625L224.224609375 76.5L223.4609375 74.4580078125H223.39453125Q223.6103515625 77.0478515625 223.6103515625 78.326171875V85.0Z"/>
+    <path fill="#919FA2" d="M245.0 72.3330078125H246.892578125L249.0009765625 76.1513671875Q249.681640625 77.4130859375 250.2294921875 78.4423828125H250.279296875Q250.4951171875 78.0439453125 250.91845703125 77.25537109375Q251.341796875 76.466796875 251.5244140625 76.1513671875L253.6162109375 72.3330078125H255.5087890625L251.076171875 79.8203125V85.0H249.4658203125V79.8203125Z"/>
+  </svg>
+      </div>
+      <h1>Calculator Profit</h1>
+      <p>Completează prețul de import și prețurile de vânzare. Calculatorul îți arată imediat dacă prețul e bun: verde înseamnă că e în regulă, roșu că trebuie mărit.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="cum-se-foloseste">
+      <h2 id="cum-se-foloseste">Cum se folosește</h2>
+      <ol class="steps">
+        <li>
+          <div class="num">1</div>
+          <div>
+            <strong>Alege TVA-ul și completează prețurile</strong>
+            <span>Spune dacă ești plătitor de TVA, apoi scrie prețul de import și prețurile de vânzare pentru 1, 2 și 3 bucăți. Folosește doar numere, în lei.</span>
+          </div>
+        </li>
+        <li>
+          <div class="num">2</div>
+          <div>
+            <strong>Citește rezultatul</strong>
+            <span>Verde și Se încadrează înseamnă că oferta e bună. Roșu și Nu se încadrează înseamnă că trebuie să mărești prețul.</span>
+          </div>
+        </li>
+        <li>
+          <div class="num">3</div>
+          <div>
+            <strong>Ajustează prețurile sau setările</strong>
+            <span>Schimbă prețurile de vânzare până când ofertele apar cu verde. Dacă vrei, poți modifica returul, transportul și celelalte valori în Setări, doar pe dispozitivul tău.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="completeaza">
+      <h2 id="completeaza">Completează prețurile</h2>
+      <div class="vat-block">
+        <span class="vat-title" id="vat-label">Plătitor TVA</span>
+        <div class="vat-options" role="radiogroup" aria-labelledby="vat-label">
+          <button type="button" role="radio" id="vatDa" aria-checked="false" data-vat="da">Da</button>
+          <button type="button" role="radio" id="vatNu" aria-checked="true" data-vat="nu" class="is-active">Nu</button>
+        </div>
+      </div>
+      <div class="fields">
+        <div>
+          <label for="importPrice" id="labelImport">Preț import cu TVA (lei)</label>
+          <input id="importPrice" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="ex. 9" aria-describedby="fields-hint">
+        </div>
+        <div>
+          <label for="price1">Preț vânzare 1 bucată, cu TVA (lei)</label>
+          <input id="price1" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="ex. 99">
+        </div>
+        <div>
+          <label for="price2">Preț vânzare 2 bucăți, cu TVA (lei)</label>
+          <input id="price2" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="ex. 129">
+        </div>
+        <div>
+          <label for="price3">Preț vânzare 3 bucăți, cu TVA (lei)</label>
+          <input id="price3" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="ex. 159">
+        </div>
+      </div>
+      <p class="hint" id="fields-hint">Dacă ești plătitor de TVA, scrie prețul de import fără TVA. Dacă nu ești, scrie-l cu TVA. Rezultatele apar imediat după ce completezi prețul de import și prețul la 1 bucată. Poți scrie virgulă sau punct, de exemplu 17,50.</p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btnExample">Vezi exemplul</button>
+        <button type="button" class="btn-secondary" id="btnClear">Șterge valorile</button>
+      </div>
+    </section>
+
+    <section class="card" id="rezultat" aria-live="polite" aria-labelledby="rezultat-title">
+      <h2 id="rezultat-title">Rezultat</h2>
+      <p class="lead" id="rezultat-lead">ROI-ul se calculează doar pentru o bucată. La 2 și 3 bucăți vezi profitul ofertei și dacă prețul e potrivit.</p>
+      <div class="metrics" id="metrics"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="offers" id="offers"></div>
+    </section>
+
+    <section class="card" aria-labelledby="setari">
+      <h2 id="setari">Setări (poți modifica)</h2>
+      <p class="fixed-note">Valorile de mai jos sunt deja completate cu cele implicite. Le poți schimba. Modificările rămân doar pe telefonul sau calculatorul tău, nu se trimit nicăieri și nu apar la alți utilizatori.</p>
+      <div class="eur-line" id="eurLine">Curs EUR azi: se încarcă…</div>
+      <div class="fields">
+        <div>
+          <label for="setRetur">Rată retur (%)</label>
+          <input id="setRetur" type="text" inputmode="decimal" autocomplete="off">
+        </div>
+        <div id="rowTransportCuTva" class="mode-only">
+          <label for="setTransportCuTva">Transport cu TVA (lei)</label>
+          <input id="setTransportCuTva" type="text" inputmode="decimal" autocomplete="off">
+        </div>
+        <div id="rowTransportFaraTva" class="mode-only">
+          <label for="setTransportFaraTva">Transport fără TVA (lei)</label>
+          <input id="setTransportFaraTva" type="text" inputmode="decimal" autocomplete="off">
+        </div>
+        <div>
+          <label for="setPacking">Împachetare (lei)</label>
+          <input id="setPacking" type="text" inputmode="decimal" autocomplete="off">
+          <span class="field-hint" id="packingHint">Implicit este 1 euro + TVA, la cursul zilei.</span>
+          <button type="button" class="text-link" id="btnUseEuro">folosește cursul euro de azi</button>
+        </div>
+        <div>
+          <label for="setRoas">ROAS</label>
+          <input id="setRoas" type="text" inputmode="decimal" autocomplete="off">
+        </div>
+        <div id="rowTvaPct" class="mode-only">
+          <label for="setTvaPct">Cota TVA (%)</label>
+          <input id="setTvaPct" type="text" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="btnResetSettings">Revino la valorile implicite</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Calculator Profit by ECOMASCEND ACADEMY
+  </footer>
+
+  <script>
+    (function () {
+      var SETTINGS_KEY = "twb-setari-calculator";
+      var STORAGE_KEY = "twb-eur-ron";
+      var FALLBACK_RATE = 5.3428;
+      var FALLBACK_SOURCE = "curs BNR (rezervă)";
+      var FALLBACK_DATE = "2026-11-25";
+
+      var DEFAULTS = {
+        retur: 20,
+        transportCuTva: 17.5,
+        transportFaraTva: 14.3,
+        roas: 3.5,
+        tvaPct: 21,
+      };
+
+      var THRESHOLDS = {
+        nu: { th1: 10, th2: 20, th3: 30 },
+        da: { th1: 10, th2: 24, th3: 25 }
+      };
+      var TVA_ADS = 1.16;
+
+      var vatPayer = false;
+      var packingManual = false;
+      var eurRate = {
+        rate: FALLBACK_RATE,
+        source: FALLBACK_SOURCE,
+        date: FALLBACK_DATE,
+        kind: "fallback"
+      };
+
+
+      function vatMultiplier(tvaPct) {
+        var p = tvaPct == null ? DEFAULTS.tvaPct : tvaPct;
+        return 1 + p / 100;
+      }
+
+      function autoPacking(isVat, tvaPct) {
+        if (isVat) return eurRate.rate;
+        return eurRate.rate * vatMultiplier(tvaPct);
+      }
+
+      function parseLei(s) {
+        var t = String(s).trim().replace(/\s/g, "").replace(",", ".");
+        if (t === "") return null;
+        var n = Number(t);
+        if (!isFinite(n) || n < 0) return null;
+        return n;
+      }
+
+      function formatLei(n) {
+        var fixed = (Math.round(n * 100) / 100).toFixed(2);
+        var parts = fixed.split(".");
+        var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        return intPart + "," + parts[1] + " lei";
+      }
+
+      function formatPct(n) {
+        var fixed = (Math.round(n * 100) / 100).toFixed(2);
+        var parts = fixed.split(".");
+        var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        return intPart + "," + parts[1] + "%";
+      }
+
+      function formatRate(n) {
+        var fixed = (Math.round(n * 10000) / 10000).toFixed(4);
+        return fixed.replace(".", ",");
+      }
+
+      function formatNum(n, decimals) {
+        var d = decimals == null ? 2 : decimals;
+        var fixed = (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
+        return fixed.replace(".", ",");
+      }
+
+      function formatDateRo(value) {
+        var d = new Date(value);
+        if (isNaN(d.getTime())) return String(value);
+        var dd = String(d.getDate()).padStart(2, "0");
+        var mm = String(d.getMonth() + 1).padStart(2, "0");
+        return dd + "." + mm + "." + d.getFullYear();
+      }
+
+      function joinRo(items) {
+        if (items.length === 1) return items[0];
+        if (items.length === 2) return items[0] + " și " + items[1];
+        return items.slice(0, -1).join(", ") + " și " + items[items.length - 1];
+      }
+
+      function defaultSettings() {
+        return {
+          retur: DEFAULTS.retur,
+          transportCuTva: DEFAULTS.transportCuTva,
+          transportFaraTva: DEFAULTS.transportFaraTva,
+          packing: autoPacking(vatPayer, DEFAULTS.tvaPct),
+          packingManual: false,
+          roas: DEFAULTS.roas,
+          tvaPct: DEFAULTS.tvaPct
+        };
+      }
+
+      function readSettingsFromUI() {
+        var s = defaultSettings();
+        var retur = parseLei(elRetur.value);
+        var tCu = parseLei(elTCu.value);
+        var tFara = parseLei(elTFara.value);
+        var pack = parseLei(elPacking.value);
+        var roas = parseLei(elRoas.value);
+        var tvaPct = parseLei(elTvaPct.value);
+        if (retur !== null) s.retur = retur;
+        if (tCu !== null) s.transportCuTva = tCu;
+        if (tFara !== null) s.transportFaraTva = tFara;
+        if (tvaPct !== null) s.tvaPct = tvaPct;
+        if (roas !== null && roas > 0) s.roas = roas;
+        s.packingManual = packingManual && pack !== null;
+        if (s.packingManual) s.packing = pack;
+        else s.packing = autoPacking(vatPayer, s.tvaPct);
+        return s;
+      }
+
+      function mergeOverride(base, override) {
+        var s = {};
+        var k;
+        for (k in base) s[k] = base[k];
+        if (typeof override === "number") {
+          s.packing = override;
+        } else if (override && typeof override === "object") {
+          for (k in override) {
+            if (Object.prototype.hasOwnProperty.call(override, k) && override[k] != null) {
+              s[k] = override[k];
+            }
+          }
+        }
+        return s;
+      }
+
+      function calculate(isVat, importPrice, price1, price2, price3, override) {
+        var s = mergeOverride(typeof document === "undefined" ? defaultSettings() : readSettingsFromUI(), override);
+        var explicitPack = typeof override === "number" || (override && typeof override === "object" && override.packing != null);
+        if (!s.packingManual && !explicitPack) s.packing = autoPacking(isVat, s.tvaPct);
+        var th = isVat ? THRESHOLDS.da : THRESHOLDS.nu;
+        var C = parseLei(importPrice);
+        var P1 = parseLei(price1);
+        var E = s.packing;
+        var R = s.retur;
+        var ROAS = s.roas;
+        if (C === null || C === 0 || P1 === null || E === null || E < 0 || !ROAS) return null;
+
+        var result;
+        if (isVat) {
+          var T = s.transportFaraTva;
+          var vatDiv = 1 + s.tvaPct / 100;
+          if (!vatDiv) return null;
+          var ads = P1 / ROAS;
+          var roiRatio = (((P1 - (P1 * R) / 100) / vatDiv) - (T + E) - ads - C) / C;
+          var profit1 = roiRatio * C;
+          var pct1 = P1 === 0 ? 0 : (profit1 / P1) * 100;
+          result = {
+            vat: true,
+            roi: roiRatio * 100,
+            profit1: profit1,
+            ads1: ads,
+            pct1: pct1,
+            ok1: pct1 >= th.th1,
+            p1: P1,
+            p1Net: P1 / vatDiv,
+            packing: E,
+            shipping: T,
+            th1: th.th1,
+            th2: th.th2,
+            th3: th.th3,
+            profit2: null,
+            ads2: null,
+            pct2: null,
+            ok2: null,
+            profitPer2: null,
+            p2: null,
+            p2Net: null,
+            profit3: null,
+            ads3: null,
+            pct3: null,
+            ok3: null,
+            profitPer3: null,
+            p3: null,
+            p3Net: null
+          };
+          var P2 = parseLei(price2);
+          if (P2 !== null) {
+            result.p2 = P2;
+            result.p2Net = P2 / vatDiv;
+            result.profit2 = ((P2 * (1 - R / 100)) / vatDiv) - (C * 2) - E - T - ads;
+            result.ads2 = ads;
+            result.pct2 = P2 === 0 ? 0 : (result.profit2 / P2) * 100;
+            result.ok2 = result.pct2 >= th.th2;
+            result.profitPer2 = result.profit2 / 2;
+          }
+          var P3 = parseLei(price3);
+          if (P3 !== null) {
+            result.p3 = P3;
+            result.p3Net = P3 / vatDiv;
+            result.profit3 = ((P3 - (P3 * R) / 100) / vatDiv) - (C * 3) - E - T - ads;
+            result.ads3 = ads;
+            result.pct3 = P3 === 0 ? 0 : (result.profit3 / P3) * 100;
+            result.ok3 = result.pct3 >= th.th3;
+            result.profitPer3 = result.profit3 / 3;
+          }
+        } else {
+          var T0 = s.transportCuTva;
+          var ads1 = (P1 / ROAS) * TVA_ADS;
+          var roi = (((P1 - (P1 * R) / 100) - (T0 + E) - ads1 - C) / C) * 100;
+          var profit1b = (roi * C) / 100;
+          var pct1b = P1 === 0 ? 0 : (profit1b / P1) * 100;
+          result = {
+            vat: false,
+            roi: roi,
+            profit1: profit1b,
+            ads1: ads1,
+            pct1: pct1b,
+            ok1: pct1b >= th.th1,
+            p1: P1,
+            p1Net: null,
+            packing: E,
+            shipping: T0,
+            th1: th.th1,
+            th2: th.th2,
+            th3: th.th3,
+            profit2: null,
+            ads2: null,
+            pct2: null,
+            ok2: null,
+            profitPer2: null,
+            p2: null,
+            p2Net: null,
+            profit3: null,
+            ads3: null,
+            pct3: null,
+            ok3: null,
+            profitPer3: null,
+            p3: null,
+            p3Net: null
+          };
+          var P2b = parseLei(price2);
+          if (P2b !== null) {
+            result.p2 = P2b;
+            result.profit2 = P2b - P1 - C + profit1b;
+            result.ads2 = (P2b / ROAS) * TVA_ADS;
+            result.pct2 = P2b === 0 ? 0 : (result.profit2 / P2b) * 100;
+            result.ok2 = result.pct2 >= th.th2;
+            result.profitPer2 = result.profit2 / 2;
+          }
+          var P3b = parseLei(price3);
+          if (P3b !== null) {
+            result.p3 = P3b;
+            result.profit3 = P3b - P1 - 2 * C + profit1b;
+            result.ads3 = (P3b / ROAS) * TVA_ADS;
+            result.pct3 = P3b === 0 ? 0 : (result.profit3 / P3b) * 100;
+            result.ok3 = result.pct3 >= th.th3;
+            result.profitPer3 = result.profit3 / 3;
+          }
+        }
+        return result;
+      }
+
+      function allOk(result) {
+        return result.ok1 && (result.ok2 === null || result.ok2) && (result.ok3 === null || result.ok3);
+      }
+
+      function verdictBody(result) {
+        var bad = [];
+        if (!result.ok1) bad.push("1 bucată");
+        if (result.ok2 === false) bad.push("2 bucăți");
+        if (result.ok3 === false) bad.push("3 bucăți");
+        if (bad.length === 0) {
+          return "Profitul se încadrează. Poți folosi aceste prețuri.";
+        }
+        return "Nu se încadrează la " + joinRo(bad) + ". Mărește prețul la aceste oferte.";
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      var elImport = document.getElementById("importPrice");
+      var elP1 = document.getElementById("price1");
+      var elP2 = document.getElementById("price2");
+      var elP3 = document.getElementById("price3");
+      var elLabelImport = document.getElementById("labelImport");
+      var elResult = document.getElementById("rezultat");
+      var elLead = document.getElementById("rezultat-lead");
+      var elMetrics = document.getElementById("metrics");
+      var elVerdict = document.getElementById("verdict");
+      var elOffers = document.getElementById("offers");
+      var elEur = document.getElementById("eurLine");
+      var btnDa = document.getElementById("vatDa");
+      var btnNu = document.getElementById("vatNu");
+      var elRetur = document.getElementById("setRetur");
+      var elTCu = document.getElementById("setTransportCuTva");
+      var elTFara = document.getElementById("setTransportFaraTva");
+      var elPacking = document.getElementById("setPacking");
+      var elRoas = document.getElementById("setRoas");
+      var elTvaPct = document.getElementById("setTvaPct");
+      var btnUseEuro = document.getElementById("btnUseEuro");
+
+      function setVat(isVat) {
+        vatPayer = isVat;
+        btnDa.classList.toggle("is-active", isVat);
+        btnNu.classList.toggle("is-active", !isVat);
+        btnDa.setAttribute("aria-checked", isVat ? "true" : "false");
+        btnNu.setAttribute("aria-checked", isVat ? "false" : "true");
+        elLabelImport.textContent = isVat ? "Preț import fără TVA (lei)" : "Preț import cu TVA (lei)";
+        elImport.placeholder = isVat ? "ex. 12" : "ex. 9";
+        elP1.placeholder = isVat ? "ex. 119" : "ex. 99";
+        elP2.placeholder = isVat ? "ex. 199" : "ex. 129";
+        elP3.placeholder = isVat ? "ex. 259" : "ex. 159";
+        syncModeFields(isVat);
+        updatePackingHint(isVat);
+        if (!packingManual) {
+          var tva = parseLei(elTvaPct.value);
+          if (tva === null) tva = DEFAULTS.tvaPct;
+          elPacking.value = formatNum(autoPacking(isVat, tva), 2);
+        }
+        render();
+      }
+
+      function syncModeFields(isVat) {
+        function vis(id, show) {
+          var el = document.getElementById(id);
+          if (el) el.classList.toggle("is-hidden", !show);
+        }
+        vis("rowTransportCuTva", !isVat);
+        vis("rowTransportFaraTva", isVat);
+        vis("rowTvaPct", isVat);
+      }
+
+      function sourceLabel(info) {
+        if (info.kind === "live") return info.source;
+        if (info.kind === "cache") return "salvat pe dispozitiv";
+        return info.source;
+      }
+
+      function updateEuroLine() {
+        var rateText = formatRate(eurRate.rate) + " lei";
+        var when = formatDateRo(eurRate.date);
+        elEur.innerHTML = "Curs EUR azi: " + escapeHtml(rateText) +
+          " <span id=\"eurMeta\">(" + escapeHtml(sourceLabel(eurRate)) + ", " + escapeHtml(when) + ")</span>";
+        btnUseEuro.classList.toggle("is-visible", packingManual);
+        updatePackingHint(vatPayer);
+      }
+
+      function updatePackingHint(isVat) {
+        var elHint = document.getElementById("packingHint");
+        if (!elHint) return;
+        elHint.textContent = isVat
+          ? "Implicit este 1 euro, fără TVA, la cursul zilei."
+          : "Implicit este 1 euro + TVA, la cursul zilei.";
+      }
+
+      function fillSettingsFields(s) {
+        elRetur.value = formatNum(s.retur, s.retur % 1 === 0 ? 0 : 2);
+        elTCu.value = formatNum(s.transportCuTva, 2);
+        elTFara.value = formatNum(s.transportFaraTva, 2);
+        elPacking.value = packingManual ? formatNum(s.packing, 4) : formatNum(autoPacking(vatPayer, s.tvaPct), 2);
+        elRoas.value = formatNum(s.roas, 2);
+        elTvaPct.value = formatNum(s.tvaPct, s.tvaPct % 1 === 0 ? 0 : 2);
+        btnUseEuro.classList.toggle("is-visible", packingManual);
+        updatePackingHint(vatPayer);
+      }
+
+      function saveSettings() {
+        try {
+          var s = readSettingsFromUI();
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+            retur: s.retur,
+            transportCuTva: s.transportCuTva,
+            transportFaraTva: s.transportFaraTva,
+            packing: s.packingManual ? s.packing : null,
+            packingManual: s.packingManual,
+            roas: s.roas,
+            tvaPct: s.tvaPct
+          }));
+        } catch (e) {}
+      }
+
+      function loadSavedSettings() {
+        try {
+          var raw = localStorage.getItem(SETTINGS_KEY);
+          if (!raw) return null;
+          var data = JSON.parse(raw);
+          if (!data || typeof data !== "object") return null;
+          return data;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function applySavedSettings() {
+        var saved = loadSavedSettings();
+        var s = defaultSettings();
+        if (saved) {
+          var keys = ["retur", "transportCuTva", "transportFaraTva", "roas", "tvaPct"];
+          keys.forEach(function (k) {
+            if (typeof saved[k] === "number" && isFinite(saved[k])) s[k] = saved[k];
+          });
+          packingManual = !!saved.packingManual && typeof saved.packing === "number" && isFinite(saved.packing);
+          if (packingManual) s.packing = saved.packing;
+          var stale = false;
+          ["th1", "th2", "th3", "tvaAds"].forEach(function (k) {
+            if (saved[k] != null) { delete saved[k]; stale = true; }
+          });
+          if (typeof saved.transportFaraTva === "number" && Math.abs(saved.transportFaraTva - 14.8) < 0.001) {
+            s.transportFaraTva = DEFAULTS.transportFaraTva;
+            saved.transportFaraTva = DEFAULTS.transportFaraTva;
+            stale = true;
+          }
+          if (stale) {
+            try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(saved)); } catch (e2) {}
+          }
+        }
+        fillSettingsFields(s);
+      }
+
+      function resetSettings() {
+        packingManual = false;
+        try { localStorage.removeItem(SETTINGS_KEY); } catch (e) {}
+        fillSettingsFields(defaultSettings());
+        updateEuroLine();
+        render();
+      }
+
+      function useEuroRate() {
+        packingManual = false;
+        var s = readSettingsFromUI();
+        elPacking.value = formatNum(autoPacking(vatPayer, s.tvaPct), 2);
+        saveSettings();
+        updateEuroLine();
+        render();
+      }
+
+      function render() {
+        var s = readSettingsFromUI();
+        var result = calculate(vatPayer, elImport.value, elP1.value, elP2.value, elP3.value, s);
+        if (!result) {
+          elResult.classList.remove("is-visible");
+          elMetrics.innerHTML = "";
+          elVerdict.innerHTML = "";
+          elOffers.innerHTML = "";
+          return;
+        }
+
+        elResult.classList.add("is-visible");
+        elLead.textContent = vatPayer
+          ? "ROI-ul se calculează pentru o bucată, după scoaterea TVA-ului. La 2 și 3 bucăți vezi profitul ofertei și dacă prețul e potrivit."
+          : "ROI-ul se calculează doar pentru o bucată. La 2 și 3 bucăți vezi profitul ofertei și dacă prețul e potrivit.";
+
+        var adsLabel = vatPayer ? "Buget reclamă (CPA)" : "Buget reclamă 1 bucată";
+        elMetrics.innerHTML =
+          '<div class="metric"><div class="value" id="out-roi">' + escapeHtml(formatPct(result.roi)) + '</div><div class="label">ROI 1 bucată</div></div>' +
+          '<div class="metric"><div class="value" id="out-profit1">' + escapeHtml(formatLei(result.profit1)) + '</div><div class="label">Profit 1 bucată</div></div>' +
+          '<div class="metric"><div class="value" id="out-ads1">' + escapeHtml(formatLei(result.ads1)) + '</div><div class="label">' + escapeHtml(adsLabel) + "</div></div>";
+
+        var ok = allOk(result);
+        elVerdict.className = "verdict " + (ok ? "ok" : "bad");
+        elVerdict.innerHTML =
+          '<div class="title" id="out-verdict-title">' + (ok ? "Se încadrează" : "Nu se încadrează") + "</div>" +
+          '<p id="out-verdict-body">' + escapeHtml(verdictBody(result)) + "</p>";
+
+        var html = "";
+        html += offerHtml("1 buc", result, 1);
+        if (result.p2 !== null) html += offerHtml("2 buc", result, 2);
+        if (result.p3 !== null) html += offerHtml("3 buc", result, 3);
+        elOffers.innerHTML = html;
+      }
+
+      function offerHtml(name, result, n) {
+        var profit = n === 1 ? result.profit1 : n === 2 ? result.profit2 : result.profit3;
+        var pct = n === 1 ? result.pct1 : n === 2 ? result.pct2 : result.pct3;
+        var ads = n === 1 ? result.ads1 : n === 2 ? result.ads2 : result.ads3;
+        var price = n === 1 ? result.p1 : n === 2 ? result.p2 : result.p3;
+        var net = n === 1 ? result.p1Net : n === 2 ? result.p2Net : result.p3Net;
+        var ok = n === 1 ? result.ok1 : n === 2 ? result.ok2 : result.ok3;
+        var perPiece = n === 1 ? null : n === 2 ? result.profitPer2 : result.profitPer3;
+        var meta = escapeHtml(formatPct(pct)) + " din prețul de vânzare";
+        if (net !== null) meta += " · fără TVA " + escapeHtml(formatLei(net));
+        if (perPiece !== null) meta += " · " + escapeHtml(formatLei(perPiece)) + " pe bucată";
+        meta += " · buget reclamă " + escapeHtml(formatLei(ads));
+        return (
+          '<article class="offer ' + (ok ? "ok" : "bad") + '" id="out-offer-' + n + '">' +
+            '<div class="offer-top">' +
+              '<div class="offer-name">' + escapeHtml(name) + "</div>" +
+              '<div class="offer-price">' + escapeHtml(formatLei(price)) + "</div>" +
+            "</div>" +
+            '<div class="offer-profit">' + escapeHtml(formatLei(profit)) + " profit</div>" +
+            '<div class="offer-meta">' + meta + "</div>" +
+            '<div class="badge">' + (ok ? "Se încadrează" : "Nu se încadrează") + "</div>" +
+          "</article>"
+        );
+      }
+
+      function showExample() {
+        if (vatPayer) {
+          elImport.value = "12";
+          elP1.value = "119";
+          elP2.value = "199";
+          elP3.value = "259";
+        } else {
+          elImport.value = "9";
+          elP1.value = "99";
+          elP2.value = "129";
+          elP3.value = "159";
+        }
+        render();
+        elResult.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function clearAll() {
+        elImport.value = "";
+        elP1.value = "";
+        elP2.value = "";
+        elP3.value = "";
+        render();
+        elImport.focus();
+      }
+
+      function applyRate(info) {
+        eurRate = info;
+        if (!packingManual) {
+          var tva = parseLei(elTvaPct.value);
+          if (tva === null) tva = DEFAULTS.tvaPct;
+          elPacking.value = formatNum(autoPacking(vatPayer, tva), 2);
+        }
+        updateEuroLine();
+        render();
+      }
+
+      function readCache() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          var data = JSON.parse(raw);
+          if (!data || !isFinite(data.rate) || data.rate <= 0) return null;
+          return {
+            rate: Number(data.rate),
+            source: data.source || "salvat pe dispozitiv",
+            date: data.date || FALLBACK_DATE,
+            kind: "cache"
+          };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveCache(info) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            rate: info.rate,
+            source: info.source,
+            date: info.date,
+            savedAt: new Date().toISOString()
+          }));
+        } catch (e) {}
+      }
+
+      function parseBnr(text) {
+        if (!text || /<html/i.test(text)) return null;
+        var rateMatch = text.match(/currency="EUR"[^>]*>([0-9]+(?:[.,][0-9]+)?)/i) ||
+          text.match(/<Rate[^>]*currency="EUR"[^>]*>([0-9]+(?:[.,][0-9]+)?)/i);
+        if (!rateMatch) return null;
+        var rate = Number(String(rateMatch[1]).replace(",", "."));
+        if (!isFinite(rate) || rate <= 0) return null;
+        var dateMatch = text.match(/\bdate="([0-9]{4}-[0-9]{2}-[0-9]{2})"/);
+        return { rate: rate, source: "BNR", date: dateMatch ? dateMatch[1] : FALLBACK_DATE, kind: "live" };
+      }
+
+      function parseFrankfurter(text) {
+        var data = JSON.parse(text);
+        var rate = data && data.rates && Number(data.rates.RON);
+        if (!isFinite(rate) || rate <= 0) return null;
+        return { rate: rate, source: "Frankfurter", date: data.date || FALLBACK_DATE, kind: "live" };
+      }
+
+      function parseErApi(text) {
+        var data = JSON.parse(text);
+        var rate = data && data.rates && Number(data.rates.RON);
+        if (!isFinite(rate) || rate <= 0) return null;
+        var date = data.time_last_update_utc || data.date || FALLBACK_DATE;
+        return { rate: rate, source: "open.er-api.com", date: date, kind: "live" };
+      }
+
+      function parseJsdelivr(text) {
+        var data = JSON.parse(text);
+        var rate = data && data.eur && Number(data.eur.ron);
+        if (!isFinite(rate) || rate <= 0) return null;
+        return { rate: rate, source: "jsDelivr", date: data.date || FALLBACK_DATE, kind: "live" };
+      }
+
+      function loadEurRate() {
+        var cached = readCache();
+        applyRate(cached || {
+          rate: FALLBACK_RATE,
+          source: FALLBACK_SOURCE,
+          date: FALLBACK_DATE,
+          kind: "fallback"
+        });
+
+        var sources = [
+          { name: "BNR", url: "https://www.bnr.ro/nbrfxrates.xml", parse: parseBnr },
+          { name: "Frankfurter", url: "https://api.frankfurter.app/latest?from=EUR&to=RON", parse: parseFrankfurter },
+          { name: "open.er-api.com", url: "https://open.er-api.com/v6/latest/EUR", parse: parseErApi },
+          { name: "jsDelivr", url: "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json", parse: parseJsdelivr }
+        ];
+
+        (function next(i) {
+          if (i >= sources.length) return;
+          fetch(sources[i].url)
+            .then(function (res) {
+              if (!res.ok) throw new Error("status " + res.status);
+              return res.text();
+            })
+            .then(function (text) {
+              var parsed = sources[i].parse(text);
+              if (!parsed) throw new Error("parse");
+              applyRate(parsed);
+              saveCache(parsed);
+            })
+            .catch(function () {
+              next(i + 1);
+            });
+        })(0);
+      }
+
+      ["input", "change"].forEach(function (evt) {
+        [elImport, elP1, elP2, elP3].forEach(function (el) {
+          el.addEventListener(evt, render);
+        });
+      });
+
+      [elRetur, elTCu, elTFara, elRoas, elTvaPct].forEach(function (el) {
+        el.addEventListener("input", function () {
+          saveSettings();
+          render();
+        });
+        el.addEventListener("change", function () {
+          saveSettings();
+          render();
+        });
+      });
+
+      elPacking.addEventListener("input", function () {
+        packingManual = parseLei(elPacking.value) !== null;
+        saveSettings();
+        updateEuroLine();
+        render();
+      });
+      elPacking.addEventListener("change", function () {
+        packingManual = parseLei(elPacking.value) !== null;
+        saveSettings();
+        updateEuroLine();
+        render();
+      });
+
+      btnDa.addEventListener("click", function () { setVat(true); });
+      btnNu.addEventListener("click", function () { setVat(false); });
+      document.getElementById("btnExample").addEventListener("click", showExample);
+      document.getElementById("btnClear").addEventListener("click", clearAll);
+      document.getElementById("btnResetSettings").addEventListener("click", resetSettings);
+      btnUseEuro.addEventListener("click", useEuroRate);
+
+      window.TWBCalculator = {
+        calculate: calculate,
+        formatLei: formatLei,
+        formatPct: formatPct,
+        formatRate: formatRate,
+        parseLei: parseLei,
+        getRate: function () { return eurRate; },
+        getSettings: function () { return readSettingsFromUI(); },
+        setVat: setVat,
+        isVat: function () { return vatPayer; },
+        isPackingManual: function () { return packingManual; },
+        useEuroRate: useEuroRate,
+        resetSettings: resetSettings,
+        applyRate: applyRate,
+        FALLBACK_RATE: FALLBACK_RATE,
+        DEFAULTS: DEFAULTS,
+        THRESHOLDS: THRESHOLDS,
+        TVA_ADS: TVA_ADS,
+        autoPacking: autoPacking
+      };
+
+      applySavedSettings();
+      syncModeFields(vatPayer);
+      updateEuroLine();
+      loadEurRate();
+    })();
+  </script>
+</body>
+</html>

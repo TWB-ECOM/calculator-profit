@@ -871,7 +871,7 @@
           <span class="brand-sub">Academy</span>
         </span>
       </div>
-      <p class="badge">Propunere v5</p>
+      <p class="badge">Propunere v7</p>
       <h1>Checklist Elevi</h1>
       <p class="lede">Task-urile zilnice, săptămânale și lunare pentru magazinul tău COD. Bifează pe măsură ce termini, iar bifele rămân salvate pe acest dispozitiv.</p>
     </div>
@@ -909,7 +909,7 @@
     <p>Task-urile se editează în lista <strong>TASKS</strong> din acest fișier. Calculatorul de profit:
       <a href="https://twb-ecom.github.io/calculator-profit/" target="_blank" rel="noopener">twb-ecom.github.io/calculator-profit</a>.
     </p>
-    <p>ECOMASCEND ACADEMY · Propunere v5, pentru site-ul de mentorat.</p>
+    <p>ECOMASCEND ACADEMY · Propunere v7, pentru site-ul de mentorat.</p>
   </footer>
 
   <div class="modal" id="reset-modal" hidden>
@@ -937,9 +937,7 @@
                    cu chevron. Folosește how / why / tip.
 
        La o secțiune poți adăuga:
-         days: [3, 4, 5]  – apare doar miercuri, joi, vineri
-                            (0 = duminică … 6 = sâmbătă, ca în JavaScript)
-         table: "testing" – afișează tabelul Rezultate testări
+         table: "testing" – afișează tabelul Rezultate testări (în fiecare zi)
        ============================================================ */
     const TASKS = {
       daily: {
@@ -948,7 +946,6 @@
         sections: [
           {
             title: "Rezultate testări",
-            days: [3, 4, 5],
             table: "testing",
             items: [
               {
@@ -1179,9 +1176,9 @@
     const WEEKDAYS = [
       { js: 1, short: "Lun", long: "Luni" },
       { js: 2, short: "Mar", long: "Marți" },
-      { js: 3, short: "Mie", long: "Miercuri", testing: true },
-      { js: 4, short: "Joi", long: "Joi", testing: true },
-      { js: 5, short: "Vin", long: "Vineri", testing: true },
+      { js: 3, short: "Mie", long: "Miercuri" },
+      { js: 4, short: "Joi", long: "Joi" },
+      { js: 5, short: "Vin", long: "Vineri" },
       { js: 6, short: "Sâm", long: "Sâmbătă" },
       { js: 0, short: "Dum", long: "Duminică" }
     ];
@@ -1431,7 +1428,7 @@
       return (
         '<div class="testing" id="testing-table">' +
           '<div class="legend">' +
-            "<h3>Rezultate testări · Miercuri · Joi · Vineri</h3>" +
+            "<h3>Rezultate testări</h3>" +
             "<ul>" +
               "<li><strong>CPA real</strong> = Spend ÷ Nr comenzi (comenzi din Shopify, <strong>fără draft</strong>).</li>" +
               "<li><strong>ROAS real</strong> = Vânzări reale Shopify (suma încasată) ÷ Spend (ad spend din Meta).</li>" +
@@ -1576,10 +1573,6 @@
         if (section.table === "testing") html += renderTestingTable();
         html += "</section>";
       });
-
-      if (state.tab === "daily" && [3, 4, 5].indexOf(state.day) < 0) {
-        html += '<p class="testing-note">Tabelul Rezultate testări apare doar miercuri, joi și vineri. Alege una dintre aceste zile ca să-l completezi.</p>';
-      }
 
       if (state.tab === "weekly") html += renderQuestions();
 

@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#13262c">
+  <meta name="description" content="Checklist zilnic, săptămânal și lunar pentru elevii ECOMASCEND ACADEMY.">
+  <title>Checklist Elevi – ECOMASCEND ACADEMY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Paletă, tipografie și raze preluate din CSS-ul site-ului
+       https://ecomascend.netlify.app/curs (fișierul 19605d6d88bd6ccc.css, 2 dec 2026). */
+    :root {
+      --bg: #e4ebed;
+      --surface: #f2f6f7;
+      --ink: #15232a;
+      --muted: #5d6d75;
+      --line: #cfdadd;
+      --accent: #0e98b8;
+      --accent-ink: #fff;
+      --accent-soft: #0e98b81f;
+      --danger: #c2412d;
+      --header: #13262c;
+      --header-ink: #eaf4f6;
+      --header-line: #22383f;
+      --radius-lg: 0.5rem;
+      --radius-xl: 0.75rem;
+      --radius-2xl: 1rem;
+      --font: "Inter", system-ui, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body { padding-bottom: calc(32px + var(--safe-bottom)); }
+
+    button, input { font-family: inherit; }
+
+    /* —— Header —— */
+    .header {
+      background: var(--header);
+      color: var(--header-ink);
+      border-bottom: 1px solid var(--header-line);
+      padding: calc(20px + var(--safe-top)) 20px 28px;
+    }
+
+    .header-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-decoration: none;
+      color: inherit;
+      width: fit-content;
+    }
+
+    .brand-mark { width: 36px; height: 36px; flex: 0 0 auto; display: block; }
+
+    .brand-name {
+      display: block;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .brand-name span { color: var(--accent); }
+
+    .brand-sub {
+      display: block;
+      margin-top: 5px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--header-ink);
+      opacity: 0.6;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--header-ink);
+    }
+
+    .header .lede {
+      margin-top: 8px;
+      color: var(--header-ink);
+      opacity: 0.78;
+      font-size: 0.9375rem;
+      max-width: 40em;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 3px 8px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--header-line);
+      background: #ffffff0d;
+      color: var(--header-ink);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* —— Layout —— */
+    main {
+      max-width: 72rem;
+      margin: -16px auto 0;
+      padding: 0 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-2xl);
+      padding: 16px 16px 20px;
+    }
+
+    @media (min-width: 720px) {
+      .panel { padding: 20px 22px 24px; }
+    }
+
+    /* —— Tabs —— */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 4px;
+    }
+
+    .tabs button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-lg);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+
+    .tabs button[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .tabs button:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* —— Progress —— */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0 14px;
+    }
+
+    .progress-wrap { flex: 1 1 200px; min-width: 160px; }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-label strong { color: var(--ink); font-weight: 600; }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: inherit;
+      transition: width .2s ease;
+    }
+
+    .btn-ghost,
+    .btn-primary,
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease, filter .15s ease, border-color .15s ease;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .btn-ghost:hover { background: var(--bg); }
+
+    .btn-primary {
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover { filter: brightness(0.95); }
+
+    .btn-danger {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: color-mix(in oklab, var(--danger) 10%, transparent); }
+
+    .btn-ghost:disabled,
+    .btn-primary:disabled { opacity: 0.5; cursor: default; }
+
+    /* —— Day picker —— */
+    .day-bar { margin: 4px 0 18px; }
+
+    .day-bar .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .day-bar .kicker {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .day-date { font-size: 0.8125rem; color: var(--muted); }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .days button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      min-height: 44px;
+      padding: 6px 2px;
+      border-radius: var(--radius-lg);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .days button .full { display: none; }
+
+    @media (min-width: 640px) {
+      .days button { font-size: 0.8125rem; }
+      .days button .short { display: none; }
+      .days button .full { display: inline; }
+    }
+
+    .days button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .days button.is-today:not([aria-pressed="true"]) {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .days button.has-tests .dot {
+      display: block;
+      width: 4px;
+      height: 4px;
+      margin: 3px auto 0;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    /* —— Sections & tasks —— */
+    .section { margin-top: 8px; }
+
+    .section + .section { margin-top: 22px; }
+
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 2px 10px;
+    }
+
+    .task-list { list-style: none; display: grid; gap: 8px; }
+
+    .task {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .task.is-done { background: color-mix(in oklab, var(--accent-soft) 80%, var(--surface)); }
+
+    .task-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: start;
+      min-height: 52px;
+    }
+
+    .task-check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+    }
+
+    .task input[type="checkbox"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      border: 1.5px solid var(--line);
+      border-radius: 0.35rem;
+      background: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .task input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .task input[type="checkbox"]:checked::after {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid var(--accent-ink);
+      border-bottom: 2px solid var(--accent-ink);
+      transform: rotate(-45deg) translate(0.5px, -1px);
+    }
+
+    .task-main {
+      padding: 10px 4px 10px 0;
+      min-width: 0;
+    }
+
+    .task-title {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .task.is-done .task-title { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+    .task-summary {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .task.is-done .task-summary { text-decoration: line-through; }
+
+    .chevron {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      width: 44px;
+      height: 52px;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chevron svg {
+      width: 18px;
+      height: 18px;
+      transition: transform .15s ease;
+    }
+
+    .task.is-open .chevron svg { transform: rotate(180deg); }
+
+    .task-details {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding: 12px 16px 14px 44px;
+      background: var(--bg);
+    }
+
+    .task.is-open .task-details { display: block; }
+
+    .detail-block + .detail-block { margin-top: 10px; }
+
+    .detail-block h4 {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .detail-block p {
+      font-size: 0.875rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .done-banner {
+      display: none;
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-lg);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in oklab, var(--accent) 25%, var(--line));
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .done-banner.is-on { display: block; }
+
+    /* —— Testing table —— */
+    .testing {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .legend {
+      padding: 12px 14px 10px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .legend h3 {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .legend p, .legend li {
+      font-size: 0.8125rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .legend ul { margin: 0; padding-left: 1.15em; }
+
+    .legend li + li { margin-top: 2px; }
+
+    .legend .note {
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.results {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+      font-size: 0.75rem;
+    }
+
+    table.results th,
+    table.results td {
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      padding: 0;
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    table.results th:last-child,
+    table.results td:last-child { border-right: 0; }
+
+    table.results thead th {
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 8px 8px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    table.results thead .group { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); }
+
+    table.results thead .sub { font-weight: 600; font-size: 0.6875rem; }
+
+    table.results tbody td { background: #fff; }
+
+    table.results .sticky {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: #fff;
+      box-shadow: 1px 0 0 var(--line);
+    }
+
+    table.results thead .sticky { background: var(--bg); z-index: 2; }
+
+    table.results input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 8px 8px;
+      font-size: 0.8125rem;
+      color: var(--ink);
+      min-height: 40px;
+      outline: none;
+    }
+
+    table.results input:focus {
+      box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--accent) 45%, transparent);
+      background: #fff;
+    }
+
+    table.results input[inputmode="decimal"] {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.results .computed {
+      padding: 8px 8px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--accent-soft);
+      min-height: 40px;
+    }
+
+    table.results .actions { width: 44px; text-align: center; background: #fff; }
+
+    .row-del {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      border-radius: var(--radius-lg);
+    }
+
+    .row-del:hover { color: var(--danger); background: color-mix(in oklab, var(--danger) 10%, transparent); }
+
+    .table-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 0;
+      background: var(--surface);
+    }
+
+    .empty-rows td {
+      padding: 18px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      background: var(--surface);
+    }
+
+    .hint-scroll {
+      display: none;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 0 14px 8px;
+    }
+
+    @media (max-width: 900px) {
+      .hint-scroll { display: block; }
+    }
+
+    .testing-note {
+      margin-top: 10px;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    /* —— Footer & modal —— */
+    footer {
+      max-width: 72rem;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+
+    footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .modal[hidden] { display: none !important; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: color-mix(in oklab, var(--header) 55%, transparent);
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 24rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-2xl);
+      padding: 20px;
+    }
+
+    .modal-card h2 { font-size: 1.125rem; font-weight: 700; margin-bottom: 6px; }
+
+    .modal-card p { font-size: 0.875rem; color: var(--muted); }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand" aria-label="ECOMASCEND ACADEMY">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M4 41 L19 14 L27 28 L31 22 L44 41 Z" fill="var(--accent)"/>
+          <path d="M19 14 L23 21 L20.5 24 L17.5 20.5 Z" fill="#ffffff" opacity=".9"/>
+        </svg>
+        <span>
+          <span class="brand-name">Ecom<span>Ascend</span></span>
+          <span class="brand-sub">Academy</span>
+        </span>
+      </div>
+      <p class="badge">Propunere v2</p>
+      <h1>Checklist Elevi</h1>
+      <p class="lede">Task-urile zilnice, săptămânale și lunare pentru magazinul tău COD. Bifează pe măsură ce termini, iar bifele rămân salvate pe acest dispozitiv.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="Perioadă">
+        <button type="button" role="tab" id="tab-daily" aria-controls="panel" aria-selected="true" data-tab="daily">Zilnic</button>
+        <button type="button" role="tab" id="tab-weekly" aria-controls="panel" aria-selected="false" data-tab="weekly">Săptămânal</button>
+        <button type="button" role="tab" id="tab-monthly" aria-controls="panel" aria-selected="false" data-tab="monthly">Lunar</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="progress-text"><strong>0 / 0</strong> completate</span>
+            <span id="progress-pct">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-ghost" id="btn-reset">Resetează</button>
+      </div>
+
+      <div class="done-banner" id="done-banner">Bravo, ai închis toate task-urile din această listă.</div>
+
+      <div id="panel" role="tabpanel" aria-labelledby="tab-daily"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Bifele și tabelul de testări se salvează doar pe acest dispozitiv (localStorage). La început de zi, săptămână sau lună, apasă <strong>Resetează</strong> — tabelul de testări nu se șterge odată cu bifele.</p>
+    <p>Task-urile se editează în lista <strong>TASKS</strong> din acest fișier. Calculatorul de profit:
+      <a href="https://twb-ecom.github.io/calculator-profit/" target="_blank" rel="noopener">twb-ecom.github.io/calculator-profit</a>.
+    </p>
+    <p>ECOMASCEND ACADEMY · Propunere v2, pentru site-ul de mentorat.</p>
+  </footer>
+
+  <div class="modal" id="reset-modal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+      <h2 id="reset-title">Resetezi bifele?</h2>
+      <p id="reset-copy">Toate bifele din această listă vor fi debifate. Tabelul de testări rămâne neschimbat.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close="1">Anulează</button>
+        <button type="button" class="btn-primary" id="reset-confirm">Resetează</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       TASK-URI – editează aici.
+       Nu e nevoie să umbli în restul fișierului.
+
+       La fiecare task:
+         id      – unic; nu-l schimba după ce elevii au bifat
+         title   – textul rândului
+         summary – o linie scurtă, opțională
+         details – opțional; dacă există, rândul se deschide în jos
+                   cu chevron. Folosește how / why / tip.
+
+       La o secțiune poți adăuga:
+         days: [3, 4, 5]  – apare doar miercuri, joi, vineri
+                            (0 = duminică … 6 = sâmbătă, ca în JavaScript)
+         table: "testing" – afișează tabelul Rezultate testări
+       ============================================================ */
+    const TASKS = {
+      daily: {
+        label: "Zilnic",
+        resetLabel: "Resetează ziua",
+        sections: [
+          {
+            title: "Rezultate testări",
+            days: [3, 4, 5],
+            table: "testing",
+            items: [
+              {
+                id: "d-testing",
+                title: "Completează Rezultate testări (un rând per produs)",
+                summary: "Compară valorile Meta cu cele reale, ca să vezi dacă tracking-ul merge corect.",
+                details: {
+                  how: "Adaugă un rând pentru fiecare produs testat azi. Completează Spend-ul din Meta, metricile din Ads Manager și vânzările + numărul de comenzi din Shopify (fără draft). CPA real și ROAS real se calculează singure.",
+                  why: "Dacă CPA-ul sau ROAS-ul din Meta e departe de cel real, tracking-ul nu e de încredere și riști să scalezi pe date greșite.",
+                  tip: "Nr comenzi = doar comenzile reale din Shopify, fără draft. Vânzări reale = suma încasată în Shopify, nu estimarea din Ads Manager."
+                }
+              }
+            ]
+          },
+          {
+            title: "Reclame și rezultate",
+            items: [
+              {
+                id: "d-ads-results",
+                title: "Verifică rezultatele de ieri din Meta și decide (oprești / scoți la scară) în funcție de rezultate",
+                summary: "Uită-te la ce-a dat fiecare campanie, apoi oprește sau scalează.",
+                details: {
+                  how: "Intră în Ads Manager și uită-te la campaniile de ieri: cheltuială, comenzi, livrare, ce a mers și ce nu. Apoi decide ce oprești și ce scoți la scară, pe baza rezultatelor de ansamblu.",
+                  why: "O campanie slabă lăsată pornită îți mănâncă bugetul. Una bună, ne-scalată, îți taie din profit.",
+                  tip: "Nu te baza pe un singur indicator. Uită-te la rezultat în context (volum, cost, tendință) și abia apoi decide."
+                }
+              },
+              {
+                id: "d-ads-health",
+                title: "Verifică dacă reclamele active rulează corect",
+                summary: "Aprobare, buget și livrare — ca să nu stai cu o campanie oprită din greșeală."
+              },
+              {
+                id: "d-sheet",
+                title: "Completează ziua de ieri în Rezultate Vânzări (în cazul în care vinzi)",
+                summary: "Dacă ai avut vânzări, trece vânzările, ads-ul, costurile și profitul.",
+                details: {
+                  how: "Doar dacă ai vândut ieri: deschide tab-ul Rezultate Vânzări și completează ziua (vânzări, cheltuială pe ads, costuri). Dacă n-ai avut vânzări, poți sări peste acest pas.",
+                  why: "Zilele cu vânzări trebuie să fie în sheet, ca la final de săptămână să vezi clar ce-a rămas.",
+                  tip: "Completează și zilele mai slabe, nu doar pe cele bune."
+                }
+              }
+            ]
+          },
+          {
+            title: "Comenzi",
+            items: [
+              {
+                id: "d-pending",
+                title: "Confirmă comenzile pending",
+                summary: "Ia comenzile în așteptare și confirmă-le sau închide-le.",
+                details: {
+                  how: "Deschide comenzile pending și confirmă-le prin telefon sau mesaj. Pe cele neconfirmate, reia contactul. Închide ce e invalid sau dublură.",
+                  why: "La COD, o comandă neconfirmată ajunge des retur. Confirmarea e primul pas ca livrarea să meargă.",
+                  tip: "Notează pe scurt de ce n-a confirmat cineva, dacă se repetă."
+                }
+              },
+              {
+                id: "d-drafts",
+                title: "Sună draft-urile",
+                summary: "Sună comenzile rămase în draft, ca să vezi dacă le poți închide.",
+                details: {
+                  how: "Ia draft-urile din Shopify și sună clientul. Confirmă comanda dacă e interesat sau închide draft-ul dacă nu.",
+                  why: "Un draft neluat în seamă e o vânzare pierdută sau o comandă care rămâne agățată în sistem.",
+                  tip: "Dacă nu răspunde, notează și reîncearcă ulterior, fără să lași draft-ul uitat."
+                }
+              },
+              {
+                id: "d-stock",
+                title: "Verifică stocul",
+                summary: "Notează ce trebuie reaprovizionat înainte să rămâi fără stoc.",
+                details: {
+                  how: "Verifică stocul la produsele pe care le vinzi sau le testezi acum. Notează ce e pe terminate.",
+                  why: "Un produs care merge, dar rămâne fără stoc, se oprește exact când începe să facă bani.",
+                  tip: "Ține cont și de comenzile pending, nu doar de ce e deja livrat."
+                }
+              },
+              {
+                id: "d-returns",
+                title: "Retururi (în cazul în care sunt)",
+                summary: "Dacă ai retururi sau livrări eșuate, actualizează-le. Dacă nu, sari mai departe.",
+                details: {
+                  how: "Doar dacă există retururi, colete refuzate sau livrări eșuate: actualizează statusul în sistem și în evidențe. Dacă nu sunt, treci peste.",
+                  why: "Profitul real apare după ce scoți retururile. Dacă le lași în urmă, cifrele nu mai sunt corecte.",
+                  tip: "Dacă același produs sau aceeași zonă revine des, e un semnal de urmărit."
+                }
+              }
+            ]
+          },
+          {
+            title: "Stoc și research",
+            items: [
+              {
+                id: "d-products-sheets",
+                title: "Caută produse și adaugă-le în sheets",
+                summary: "Găsește variante noi și trece-le în tab-ul Produse.",
+                details: {
+                  how: "Caută produse care merită testate și adaugă-le în sheet, cu datele pe care le ai (nume, sursă, prețuri).",
+                  why: "Dacă rămân doar în cap sau într-un mesaj, la testare nu mai ai istoricul clar.",
+                  tip: "Adaugă-le când le găsești, nu la final de săptămână din memorie."
+                }
+              },
+              {
+                id: "d-competitor-stores",
+                title: "Adaugă magazine concurente care vând produse ca și noi",
+                summary: "Notează în sheets magazinele care vând produse similare.",
+                details: {
+                  how: "Caută magazine care vând produse ca ale tale și adaugă-le în sheets, ca să le ai la îndemână.",
+                  why: "Îți e mai ușor să vezi ce oferte, prețuri și unghiuri folosesc, dacă le ai adunate într-un loc.",
+                  tip: "Notează și unde le-ai găsit (site, Ads Library), ca să le poți revedea."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      weekly: {
+        label: "Săptămânal",
+        resetLabel: "Resetează săptămâna",
+        sections: [
+          {
+            title: "Performanță",
+            items: [
+              {
+                id: "w-recap",
+                title: "Fă recapitularea săptămânii din Rezultate Vânzări",
+                summary: "Profit, ROAS, cheltuieli pe ads și ce produse au dus banii.",
+                details: {
+                  how: "Adună săptămâna din tab-ul Rezultate Vânzări: vânzări, ads, profit, ROAS per produs. Notează 2–3 concluzii, nu doar cifrele.",
+                  why: "Deciziile de scalare se iau pe o săptămână, nu pe o zi norocoasă.",
+                  tip: "Separă produsele care fac profit constant de cele care au avut un singur job bun."
+                }
+              },
+              {
+                id: "w-decide",
+                title: "Decide ce ții, ce scalezi și ce oprești",
+                summary: "Pe baza rezultatelor, nu a impresiei."
+              }
+            ]
+          },
+          {
+            title: "Testare și research",
+            items: [
+              {
+                id: "w-test",
+                title: "Testează un produs nou sau un creative nou",
+                summary: "Doar după ce ai calculat profitul în Calculator.",
+                details: {
+                  how: "Alege un produs sau un unghi nou, calculează oferta în Calculator, urcă creatives-ul și pornește testul cu un buget controlat.",
+                  why: "Fără teste noi, rămâi dependent de 1–2 reclame care se vor satura.",
+                  tip: "Un test pe rând, măsurat. Nu porni cinci produse deodată dacă nu poți citi rezultatele."
+                }
+              },
+              {
+                id: "w-competitors",
+                title: "Analizează 2–3 competitori din Ads Library",
+                summary: "Oferte, prețuri, unghiuri — ce merită testat și la tine."
+              },
+              {
+                id: "w-roi",
+                title: "Actualizează ROI % în tab-ul Produse",
+                summary: "Pentru testele din săptămâna asta, ca să ai istoricul clar."
+              }
+            ]
+          },
+          {
+            title: "Stoc și mentorat",
+            items: [
+              {
+                id: "w-import",
+                title: "Actualizează tab-ul Importuri și planifică stocul",
+                summary: "Comenzi către furnizor, termene și ce trebuie să ajungă săptămâna viitoare.",
+                details: {
+                  how: "Intră în tab-ul Importuri, actualizează ce a plecat și ce urmează să ajungă, apoi decide dacă trebuie să reaprovisionezi produsele care se vând.",
+                  why: "Un produs care scalează fără stoc se oprește exact când începe să facă bani.",
+                  tip: "Ține cont de timpul de import, nu doar de stocul de azi."
+                }
+              },
+              {
+                id: "w-call",
+                title: "Participă la apelul de mentorat cu întrebări pregătite",
+                summary: "Scrie din timp ce nu e clar, ca să nu pleci fără răspuns.",
+                details: {
+                  how: "Înainte de apel, scrie 2–3 întrebări concrete: un produs, o campanie, o problemă de stoc, de retur sau de tracking.",
+                  why: "Apelul merită dacă pleci cu o decizie, nu doar cu un rezumat.",
+                  tip: "O captură sau un rând din sheet ajută mai mult decât o întrebare vagă de tipul „nu merge ads-ul”."
+                }
+              },
+              {
+                id: "w-customers",
+                title: "Verifică reclamațiile și timpul de răspuns la clienți",
+                summary: "Ce se repetă e un semnal: produs, livrare sau comunicare."
+              }
+            ]
+          }
+        ]
+      },
+      monthly: {
+        label: "Lunar",
+        resetLabel: "Resetează luna",
+        sections: [
+          {
+            title: "Rezultate",
+            items: [
+              {
+                id: "m-pl",
+                title: "Închide luna: profit și pierdere complete",
+                summary: "Vânzări, ads, COGs, fulfillment și retururi, din Rezultate Vânzări.",
+                details: {
+                  how: "Închide luna în Rezultate Vânzări: vânzări, ads, costuri de produs, fulfillment și retururi. Ieși cu un profit clar, nu cu o estimare.",
+                  why: "Bugetul lunii următoare se bate pe ce a rămas efectiv, nu pe ce a arătat Ads Manager.",
+                  tip: "Verifică și comenzile încă în tranzit, ca să nu închizi luna prea optimist."
+                }
+              },
+              {
+                id: "m-returns",
+                title: "Analizează rata de retur și curierii",
+                summary: "Unde pierzi bani: zonă, curier, produs sau confirmare slabă.",
+                details: {
+                  how: "Compară retururile pe produs, pe curier și, dacă poți, pe zonă. Notează unde rata e clar peste ce ești dispus să accepți.",
+                  why: "Un ROAS bun pe ads poate ascunde o gaură la livrare.",
+                  tip: "Dacă un curier sau un produs strică luna, tratează-l separat — nu „media” totul."
+                }
+              }
+            ]
+          },
+          {
+            title: "Costuri și furnizori",
+            items: [
+              {
+                id: "m-import",
+                title: "Revizuiește costurile de import și furnizor",
+                summary: "Preț, transport, întârzieri — și actualizează-le în Importuri.",
+                details: {
+                  how: "Verifică în Importuri prețul plătit, transportul și întârzierile. Dacă s-a schimbat costul, actualizează-l și în calculul ofertei.",
+                  why: "Un produs care era bun la vechiul preț poate fi slab la cel nou.",
+                  tip: "Recalculează oferta înainte să plasezi o comandă mare la furnizor."
+                }
+              },
+              {
+                id: "m-calc",
+                title: "Recalculează ofertele în Calculator cu prețurile actuale",
+                summary: "Ca să nu scalezi un produs care nu mai e profitabil."
+              }
+            ]
+          },
+          {
+            title: "Planul lunii următoare",
+            items: [
+              {
+                id: "m-budget",
+                title: "Stabilește bugetul de ads și obiectivele lunii",
+                summary: "Profit țintă, câte teste faci și ce produse vrei să scalezi.",
+                details: {
+                  how: "Pe baza lunii închise, setează un buget de ads, un obiectiv de profit și câte teste noi vrei să faci. Scrie-le undeva unde le vezi.",
+                  why: "Fără țintă, cheltuiala crește după impuls, nu după plan.",
+                  tip: "Ține o parte din buget pentru teste, ca scalarea produselor bune să nu mănânce tot."
+                }
+              },
+              {
+                id: "m-catalog",
+                title: "Alege ce rămâne în ofertă și ce scoți",
+                summary: "Pe baza lunii care s-a închis, nu a unui singur job bun."
+              },
+              {
+                id: "m-lessons",
+                title: "Notează lecțiile lunii și ce aplici luna viitoare",
+                summary: "Inclusiv ce ai luat din mentorat."
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "ecomascend-checklist-elevi-v2";
+
+    const WEEKDAYS = [
+      { js: 1, short: "Lun", long: "Luni" },
+      { js: 2, short: "Mar", long: "Marți" },
+      { js: 3, short: "Mie", long: "Miercuri", testing: true },
+      { js: 4, short: "Joi", long: "Joi", testing: true },
+      { js: 5, short: "Vin", long: "Vineri", testing: true },
+      { js: 6, short: "Sâm", long: "Sâmbătă" },
+      { js: 0, short: "Dum", long: "Duminică" }
+    ];
+
+    const TEST_COLS = [
+      { key: "name", label: "Nume prod", type: "text", sticky: true },
+      { key: "spend", label: "Spend", type: "num" },
+      { key: "cpaMeta", label: "CPA Meta", type: "num" },
+      { key: "cpaReal", label: "CPA real", type: "computed" },
+      { key: "ctr", label: "CTR", type: "num" },
+      { key: "cpc", label: "CPC", type: "num" },
+      { key: "cpm", label: "CPM", type: "num" },
+      { key: "roasMeta", label: "ROAS Meta", type: "num" },
+      { key: "roasReal", label: "ROAS real", type: "computed" },
+      { key: "sales", label: "Vânzări reale Shopify", type: "num" },
+      { key: "orders", label: "Nr comenzi", type: "num" }
+    ];
+
+    const chevronSvg = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const trashSvg = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M5 6h10M8 6V4.5A1.5 1.5 0 0 1 9.5 3h1A1.5 1.5 0 0 1 12 4.5V6m2.5 0v9.5A1.5 1.5 0 0 1 13 17H7a1.5 1.5 0 0 1-1.5-1.5V6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+    function todayJsDay() { return new Date().getDay(); }
+
+    function startOfWeek(date) {
+      const d = new Date(date);
+      d.setHours(12, 0, 0, 0);
+      const offset = (d.getDay() + 6) % 7;
+      d.setDate(d.getDate() - offset);
+      return d;
+    }
+
+    function dateOfWeekday(jsDay, fromDate) {
+      const monday = startOfWeek(fromDate || new Date());
+      const fromMon = (jsDay + 6) % 7;
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + fromMon);
+      return d;
+    }
+
+    function isoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
+    function formatLongDate(d) {
+      var s = d.toLocaleDateString("ro-RO", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    function formatWeekRange(d) {
+      const start = startOfWeek(d);
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+      const opts = { day: "numeric", month: "short" };
+      return start.toLocaleDateString("ro-RO", opts) + " – " + end.toLocaleDateString("ro-RO", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function formatMonth(d) {
+      return d.toLocaleDateString("ro-RO", { month: "long", year: "numeric" });
+    }
+
+    function parseNum(v) {
+      if (v == null) return NaN;
+      var s = String(v).trim();
+      if (!s) return NaN;
+      s = s.replace(/\s/g, "");
+      if (s.indexOf(",") >= 0 && s.indexOf(".") >= 0) {
+        if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g, "").replace(",", ".");
+        else s = s.replace(/,/g, "");
+      } else if (s.indexOf(",") >= 0) {
+        s = s.replace(",", ".");
+      }
+      var n = Number(s);
+      return Number.isFinite(n) ? n : NaN;
+    }
+
+    function formatNum(n, digits) {
+      if (!Number.isFinite(n)) return "—";
+      return n.toLocaleString("ro-RO", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
+
+    function cpaReal(spend, orders) {
+      if (!Number.isFinite(spend) || !Number.isFinite(orders) || orders === 0) return null;
+      return spend / orders;
+    }
+
+    function roasReal(sales, spend) {
+      if (!Number.isFinite(sales) || !Number.isFinite(spend) || spend === 0) return null;
+      return sales / spend;
+    }
+
+    function newRow() {
+      return {
+        id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        name: "", spend: "", cpaMeta: "", ctr: "", cpc: "", cpm: "", roasMeta: "", sales: "", orders: ""
+      };
+    }
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { checks: {}, tests: {}, open: {}, tab: "daily", day: todayJsDay() };
+        var data = JSON.parse(raw);
+        return {
+          checks: data.checks || {},
+          tests: data.tests || {},
+          open: data.open || {},
+          tab: data.tab === "weekly" || data.tab === "monthly" ? data.tab : "daily",
+          day: typeof data.day === "number" ? data.day : todayJsDay()
+        };
+      } catch (e) {
+        return { checks: {}, tests: {}, open: {}, tab: "daily", day: todayJsDay() };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        checks: state.checks,
+        tests: state.tests,
+        open: state.open,
+        tab: state.tab,
+        day: state.day
+      }));
+    }
+
+    var state = loadState();
+
+    function tabConfig() { return TASKS[state.tab]; }
+
+    function visibleSections() {
+      var sections = tabConfig().sections || [];
+      if (state.tab !== "daily") return sections;
+      return sections.filter(function (s) {
+        return !s.days || s.days.indexOf(state.day) >= 0;
+      });
+    }
+
+    function visibleItems() {
+      var items = [];
+      visibleSections().forEach(function (s) {
+        (s.items || []).forEach(function (it) { items.push(it); });
+      });
+      return items;
+    }
+
+    function isChecked(id) {
+      var bag = state.checks[state.tab] || {};
+      return !!bag[id];
+    }
+
+    function setChecked(id, value) {
+      if (!state.checks[state.tab]) state.checks[state.tab] = {};
+      if (value) state.checks[state.tab][id] = true;
+      else delete state.checks[state.tab][id];
+      saveState();
+    }
+
+    function testDateKey() { return isoDate(dateOfWeekday(state.day)); }
+
+    function rowsForDay() {
+      var key = testDateKey();
+      if (!state.tests[key]) state.tests[key] = [];
+      return state.tests[key];
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderDetails(item) {
+      if (!item.details) return "";
+      var d = item.details;
+      var blocks = "";
+      if (d.how) blocks += '<div class="detail-block"><h4>Cum</h4><p>' + escapeHtml(d.how) + "</p></div>";
+      if (d.why) blocks += '<div class="detail-block"><h4>De ce contează</h4><p>' + escapeHtml(d.why) + "</p></div>";
+      if (d.tip) blocks += '<div class="detail-block"><h4>Sfat</h4><p>' + escapeHtml(d.tip) + "</p></div>";
+      return '<div class="task-details" id="details-' + escapeHtml(item.id) + '">' + blocks + "</div>";
+    }
+
+    function renderTask(item) {
+      var done = isChecked(item.id);
+      var open = !!state.open[item.id];
+      var hasDetails = !!item.details;
+      var classes = "task" + (done ? " is-done" : "") + (open ? " is-open" : "");
+      var chevron = hasDetails
+        ? '<button type="button" class="chevron" data-expand="' + escapeHtml(item.id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="details-' + escapeHtml(item.id) + '" aria-label="Arată detalii"><span class="visually-hidden"></span>' + chevronSvg + "</button>"
+        : "<span></span>";
+      return (
+        '<li class="' + classes + '" data-task="' + escapeHtml(item.id) + '">' +
+          '<div class="task-row">' +
+            '<div class="task-check"><input type="checkbox" id="chk-' + escapeHtml(item.id) + '" ' + (done ? "checked" : "") + "></div>" +
+            '<label class="task-main" for="chk-' + escapeHtml(item.id) + '">' +
+              '<span class="task-title">' + escapeHtml(item.title) + "</span>" +
+              (item.summary ? '<span class="task-summary">' + escapeHtml(item.summary) + "</span>" : "") +
+            "</label>" +
+            chevron +
+          "</div>" +
+          (hasDetails ? renderDetails(item) : "") +
+        "</li>"
+      );
+    }
+
+    function computedCells(row) {
+      var spend = parseNum(row.spend);
+      var orders = parseNum(row.orders);
+      var sales = parseNum(row.sales);
+      var cpa = cpaReal(spend, orders);
+      var roas = roasReal(sales, spend);
+      return {
+        cpaReal: cpa == null ? "—" : formatNum(cpa, 2),
+        roasReal: roas == null ? "—" : formatNum(roas, 2)
+      };
+    }
+
+    function renderTestingTable() {
+      var rows = rowsForDay();
+      var body = "";
+      if (!rows.length) {
+        body = '<tr class="empty-rows"><td colspan="12">Niciun produs încă. Adaugă un rând pentru fiecare produs testat în această zi.</td></tr>';
+      } else {
+        rows.forEach(function (row) {
+          var calc = computedCells(row);
+          var cells = "";
+          TEST_COLS.forEach(function (col) {
+            var extra = col.sticky ? " sticky" : "";
+            if (col.type === "computed") {
+              cells += '<td class="computed' + extra + '" data-computed="' + col.key + '" data-row="' + escapeHtml(row.id) + '">' + calc[col.key] + "</td>";
+            } else if (col.type === "num") {
+              cells += '<td' + (col.sticky ? ' class="sticky"' : "") + "><input inputmode=\"decimal\" data-row=\"" + escapeHtml(row.id) + '" data-field="' + col.key + '" value="' + escapeHtml(row[col.key] || "") + '" aria-label="' + escapeHtml(col.label) + '"></td>';
+            } else {
+              cells += '<td class="sticky"><input type="text" data-row="' + escapeHtml(row.id) + '" data-field="name" value="' + escapeHtml(row.name || "") + '" placeholder="Produs" aria-label="Nume prod"></td>';
+            }
+          });
+          cells += '<td class="actions"><button type="button" class="row-del" data-del="' + escapeHtml(row.id) + '" aria-label="Șterge rândul">' + trashSvg + "</button></td>";
+          body += "<tr data-id=\"" + escapeHtml(row.id) + "\">" + cells + "</tr>";
+        });
+      }
+
+      return (
+        '<div class="testing" id="testing-table">' +
+          '<div class="legend">' +
+            "<h3>Rezultate testări · Miercuri · Joi · Vineri</h3>" +
+            "<ul>" +
+              "<li><strong>CPA real</strong> = Spend ÷ Nr comenzi (comenzi din Shopify, <strong>fără draft</strong>).</li>" +
+              "<li><strong>ROAS real</strong> = Vânzări reale Shopify (suma încasată) ÷ Spend (ad spend din Meta).</li>" +
+            "</ul>" +
+            '<p class="note">Celulele turcoaz se calculează automat. Dacă Spend sau Nr comenzi este 0, apare —. Compară valorile Meta cu cele reale ca să vezi dacă tracking-ul merge corect. Glisează tabelul spre dreapta pe telefon.</p>' +
+          "</div>" +
+          '<p class="hint-scroll">Glisează tabelul orizontal ca să vezi toate coloanele →</p>' +
+          '<div class="table-scroll">' +
+            '<table class="results">' +
+              "<thead>" +
+                "<tr>" +
+                  '<th class="sticky" rowspan="2">Nume prod</th>' +
+                  '<th rowspan="2">Spend</th>' +
+                  '<th class="group" colspan="2">CPA</th>' +
+                  '<th rowspan="2">CTR</th>' +
+                  '<th rowspan="2">CPC</th>' +
+                  '<th rowspan="2">CPM</th>' +
+                  '<th class="group" colspan="2">ROAS</th>' +
+                  '<th rowspan="2">Vânzări reale Shopify</th>' +
+                  '<th rowspan="2">Nr comenzi</th>' +
+                  '<th rowspan="2"></th>' +
+                "</tr>" +
+                "<tr>" +
+                  '<th class="sub">Meta</th><th class="sub">real</th>' +
+                  '<th class="sub">Meta</th><th class="sub">real</th>' +
+                "</tr>" +
+              "</thead>" +
+              "<tbody id=\"testing-body\">" + body + "</tbody>" +
+            "</table>" +
+          "</div>" +
+          '<div class="table-foot">' +
+            '<button type="button" class="btn-primary" id="add-row">Adaugă produs</button>' +
+            '<button type="button" class="btn-ghost" id="clear-table">Șterge tabelul zilei</button>' +
+          "</div>" +
+        "</div>"
+      );
+    }
+
+    function renderDayBar() {
+      var selected = dateOfWeekday(state.day);
+      var today = todayJsDay();
+      var buttons = WEEKDAYS.map(function (d) {
+        var pressed = d.js === state.day ? "true" : "false";
+        var cls = [];
+        if (d.js === today) cls.push("is-today");
+        if (d.testing) cls.push("has-tests");
+        return (
+          '<button type="button" data-day="' + d.js + '" aria-pressed="' + pressed + '"' +
+          (cls.length ? ' class="' + cls.join(" ") + '"' : "") +
+          ' title="' + d.long + (d.testing ? " · include Rezultate testări" : "") + '">' +
+          '<span class="short">' + d.short + "</span>" +
+          '<span class="full">' + d.long + "</span>" +
+          (d.testing ? '<span class="dot"></span>' : "") +
+          "</button>"
+        );
+      }).join("");
+      return (
+        '<div class="day-bar">' +
+          '<div class="label-row">' +
+            '<span class="kicker">Ziua</span>' +
+            '<span class="day-date" id="day-date">' + escapeHtml(formatLongDate(selected)) + "</span>" +
+          "</div>" +
+          '<div class="days" role="group" aria-label="Alege ziua">' + buttons + "</div>" +
+        "</div>"
+      );
+    }
+
+    function renderPanel() {
+      var html = "";
+      if (state.tab === "daily") html += renderDayBar();
+      else if (state.tab === "weekly") {
+        html += '<p class="testing-note" style="margin-top:0">' + escapeHtml(formatWeekRange(new Date())) + "</p>";
+      } else {
+        var month = formatMonth(new Date());
+        html += '<p class="testing-note" style="margin-top:0">' + escapeHtml(month.charAt(0).toUpperCase() + month.slice(1)) + "</p>";
+      }
+
+      visibleSections().forEach(function (section) {
+        html += '<section class="section">';
+        html += '<h2 class="section-title">' + escapeHtml(section.title) + "</h2>";
+        html += '<ul class="task-list">';
+        (section.items || []).forEach(function (item) { html += renderTask(item); });
+        html += "</ul>";
+        if (section.table === "testing") html += renderTestingTable();
+        html += "</section>";
+      });
+
+      if (state.tab === "daily" && [3, 4, 5].indexOf(state.day) < 0) {
+        html += '<p class="testing-note">Tabelul Rezultate testări apare doar miercuri, joi și vineri. Alege una dintre aceste zile ca să-l completezi.</p>';
+      }
+
+      document.getElementById("panel").innerHTML = html;
+      document.getElementById("panel").setAttribute("aria-labelledby", "tab-" + state.tab);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      var items = visibleItems();
+      var total = items.length;
+      var done = items.filter(function (it) { return isChecked(it.id); }).length;
+      var pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progress-text").innerHTML = "<strong>" + done + " / " + total + "</strong> completate";
+      document.getElementById("progress-pct").textContent = pct + "%";
+      document.getElementById("progress-bar").style.width = pct + "%";
+      document.getElementById("done-banner").classList.toggle("is-on", total > 0 && done === total);
+      document.querySelectorAll(".tabs [role=tab]").forEach(function (btn) {
+        btn.setAttribute("aria-selected", btn.getAttribute("data-tab") === state.tab ? "true" : "false");
+      });
+    }
+
+    function updateRowComputed(row) {
+      var calc = computedCells(row);
+      var root = document.getElementById("testing-body");
+      if (!root) return;
+      var cpa = root.querySelector('[data-computed="cpaReal"][data-row="' + row.id + '"]');
+      var roas = root.querySelector('[data-computed="roasReal"][data-row="' + row.id + '"]');
+      if (cpa) cpa.textContent = calc.cpaReal;
+      if (roas) roas.textContent = calc.roasReal;
+    }
+
+    function bindPanelEvents() {
+      /* delegated from main click / input, set once */
+    }
+
+    document.querySelector(".tabs").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-tab]");
+      if (!btn) return;
+      state.tab = btn.getAttribute("data-tab");
+      saveState();
+      renderPanel();
+    });
+
+    document.getElementById("panel").addEventListener("click", function (e) {
+      var dayBtn = e.target.closest("[data-day]");
+      if (dayBtn) {
+        state.day = Number(dayBtn.getAttribute("data-day"));
+        saveState();
+        renderPanel();
+        return;
+      }
+      var expand = e.target.closest("[data-expand]");
+      if (expand) {
+        var id = expand.getAttribute("data-expand");
+        state.open[id] = !state.open[id];
+        saveState();
+        var task = expand.closest(".task");
+        var open = !!state.open[id];
+        task.classList.toggle("is-open", open);
+        expand.setAttribute("aria-expanded", open ? "true" : "false");
+        return;
+      }
+      var del = e.target.closest("[data-del]");
+      if (del) {
+        var rid = del.getAttribute("data-del");
+        var key = testDateKey();
+        state.tests[key] = (state.tests[key] || []).filter(function (r) { return r.id !== rid; });
+        saveState();
+        renderPanel();
+        return;
+      }
+      if (e.target.id === "add-row") {
+        var list = rowsForDay();
+        list.push(newRow());
+        saveState();
+        renderPanel();
+        var inputs = document.querySelectorAll('#testing-body input[data-field="name"]');
+        var last = inputs[inputs.length - 1];
+        if (last) last.focus();
+        return;
+      }
+      if (e.target.id === "clear-table") {
+        if (confirm("Ștergi toate rândurile din tabelul acestei zile?")) {
+          state.tests[testDateKey()] = [];
+          saveState();
+          renderPanel();
+        }
+      }
+    });
+
+    document.getElementById("panel").addEventListener("change", function (e) {
+      if (e.target.type === "checkbox" && e.target.id && e.target.id.indexOf("chk-") === 0) {
+        var id = e.target.id.slice(4);
+        setChecked(id, e.target.checked);
+        var task = e.target.closest(".task");
+        if (task) task.classList.toggle("is-done", e.target.checked);
+        updateProgress();
+      }
+    });
+
+    document.getElementById("panel").addEventListener("input", function (e) {
+      var input = e.target;
+      if (!input.getAttribute || !input.getAttribute("data-row")) return;
+      var rid = input.getAttribute("data-row");
+      var field = input.getAttribute("data-field");
+      var row = rowsForDay().find(function (r) { return r.id === rid; });
+      if (!row) return;
+      row[field] = input.value;
+      saveState();
+      updateRowComputed(row);
+    });
+
+    var modal = document.getElementById("reset-modal");
+    document.getElementById("btn-reset").addEventListener("click", function () {
+      var label = tabConfig().label;
+      document.getElementById("reset-copy").textContent =
+        "Toate bifele din lista „" + label + "” vor fi debifate. Tabelul de testări rămâne neschimbat.";
+      modal.hidden = false;
+      document.getElementById("reset-confirm").focus();
+    });
+    modal.addEventListener("click", function (e) {
+      if (e.target.getAttribute("data-close")) modal.hidden = true;
+    });
+    document.getElementById("reset-confirm").addEventListener("click", function () {
+      state.checks[state.tab] = {};
+      saveState();
+      modal.hidden = true;
+      renderPanel();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) modal.hidden = true;
+    });
+
+    /* Expus pentru verificări automate (nu e folosit în interfață). */
+    window.__checklist = {
+      parseNum: parseNum,
+      cpaReal: cpaReal,
+      roasReal: roasReal,
+      formatNum: formatNum,
+      state: function () { return state; },
+      renderPanel: renderPanel,
+      saveState: saveState
+    };
+
+    renderPanel();
+  </script>
+</body>
+</html>

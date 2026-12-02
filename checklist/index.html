@@ -851,6 +851,73 @@
       .question-item .q-edit { grid-column: 2 / 4; }
     }
 
+
+    .goals {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: var(--bg);
+      padding: 14px 14px 16px;
+    }
+
+    .goals-intro {
+      font-size: 0.9375rem;
+      color: var(--ink);
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .goals-for {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .goals-field { margin-bottom: 12px; }
+
+    .goals-field label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .goals textarea.input {
+      width: 100%;
+      min-height: 88px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 10px 12px;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    .goals textarea.input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 20%, transparent);
+    }
+
+    .goals-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .goals-status {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .goals-status.is-saved { color: var(--accent); }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition: none !important;
@@ -871,7 +938,7 @@
           <span class="brand-sub">Academy</span>
         </span>
       </div>
-      <p class="badge">Propunere v7</p>
+      <p class="badge">Propunere v8</p>
       <h1>Checklist Elevi</h1>
       <p class="lede">Task-urile zilnice, săptămânale și lunare pentru magazinul tău COD. Bifează pe măsură ce termini, iar bifele rămân salvate pe acest dispozitiv.</p>
     </div>
@@ -905,11 +972,11 @@
   </main>
 
   <footer>
-    <p>Bifele, tabelul de testări și întrebările de mentorat se salvează doar pe acest dispozitiv (localStorage). <strong>Resetează</strong> debifează doar task-urile; tabelul de testări și întrebările rămân.</p>
+    <p>Bifele, tabelul de testări, întrebările de mentorat și obiectivele lunii se salvează doar pe acest dispozitiv (localStorage). <strong>Resetează</strong> debifează doar task-urile; tabelul, întrebările și obiectivele rămân.</p>
     <p>Task-urile se editează în lista <strong>TASKS</strong> din acest fișier. Calculatorul de profit:
       <a href="https://twb-ecom.github.io/calculator-profit/" target="_blank" rel="noopener">twb-ecom.github.io/calculator-profit</a>.
     </p>
-    <p>ECOMASCEND ACADEMY · Propunere v7, pentru site-ul de mentorat.</p>
+    <p>ECOMASCEND ACADEMY · Propunere v8, pentru site-ul de mentorat.</p>
   </footer>
 
   <div class="modal" id="reset-modal" hidden>
@@ -1127,18 +1194,8 @@
             items: [
               {
                 id: "m-import",
-                title: "Revizuiește costurile de import și furnizor",
-                summary: "Preț, transport, întârzieri — și actualizează-le în Importuri.",
-                details: {
-                  how: "Verifică în Importuri prețul plătit, transportul și întârzierile. Dacă s-a schimbat costul, actualizează-l și în calculul ofertei.",
-                  why: "Un produs care era bun la vechiul preț poate fi slab la cel nou.",
-                  tip: "Recalculează oferta înainte să plasezi o comandă mare la furnizor."
-                }
-              },
-              {
-                id: "m-calc",
-                title: "Recalculează ofertele în Calculator cu prețurile actuale",
-                summary: "Ca să nu scalezi un produs care nu mai e profitabil."
+                title: "Revizuiește costurile de import în funcție de tabelul Importuri",
+                summary: "Preț produs, transport, taxe, comisionar și actualizează-le în Importuri."
               }
             ]
           },
@@ -1159,11 +1216,6 @@
                 id: "m-catalog",
                 title: "Alege ce rămâne în ofertă și ce scoți",
                 summary: "Pe baza lunii care s-a închis, nu a unui singur job bun."
-              },
-              {
-                id: "m-lessons",
-                title: "Notează lecțiile lunii și ce aplici luna viitoare",
-                summary: "Inclusiv ce ai luat din mentorat."
               }
             ]
           }
@@ -1171,7 +1223,7 @@
       }
     };
 
-    const STORAGE_KEY = "ecomascend-checklist-elevi-v2";
+        const STORAGE_KEY = "ecomascend-checklist-elevi-v2";
 
     const WEEKDAYS = [
       { js: 1, short: "Lun", long: "Luni" },
@@ -1282,18 +1334,19 @@
     function loadState() {
       try {
         var raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { checks: {}, tests: {}, open: {}, questions: [], tab: "daily", day: todayJsDay() };
+        if (!raw) return { checks: {}, tests: {}, open: {}, questions: [], goals: {}, tab: "daily", day: todayJsDay() };
         var data = JSON.parse(raw);
         return {
           checks: data.checks || {},
           tests: data.tests || {},
           open: data.open || {},
           questions: Array.isArray(data.questions) ? data.questions : [],
+          goals: data.goals && typeof data.goals === "object" ? data.goals : {},
           tab: data.tab === "weekly" || data.tab === "monthly" ? data.tab : "daily",
           day: typeof data.day === "number" ? data.day : todayJsDay()
         };
       } catch (e) {
-        return { checks: {}, tests: {}, open: {}, questions: [], tab: "daily", day: todayJsDay() };
+        return { checks: {}, tests: {}, open: {}, questions: [], goals: {}, tab: "daily", day: todayJsDay() };
       }
     }
 
@@ -1303,6 +1356,7 @@
         tests: state.tests,
         open: state.open,
         questions: state.questions || [],
+        goals: state.goals || {},
         tab: state.tab,
         day: state.day
       }));
@@ -1554,6 +1608,60 @@
       );
     }
 
+
+    function monthKey(d) {
+      d = d || new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    }
+
+    function nextMonthLabel(d) {
+      d = d || new Date();
+      var n = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+      var s = n.toLocaleDateString("ro-RO", { month: "long", year: "numeric" });
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    function formatSavedAt(iso) {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleString("ro-RO", {
+        day: "numeric", month: "long", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function currentGoals() {
+      if (!state.goals) state.goals = {};
+      var key = monthKey();
+      return state.goals[key] || { want: "", problem: "", stuck: "", savedAt: "" };
+    }
+
+    function renderGoals() {
+      var g = currentGoals();
+      var status = g.savedAt
+        ? '<span class="goals-status is-saved" id="goals-status">Salvat ✓ · ' + escapeHtml(formatSavedAt(g.savedAt)) + "</span>"
+        : '<span class="goals-status" id="goals-status"></span>';
+      return (
+        '<section class="section goals-section">' +
+          '<h2 class="section-title">Obiective luna următoare</h2>' +
+          '<div class="goals">' +
+            '<p class="goals-intro">Ia-ți un moment și scrie sincer, pe scurt. Ce vrei să obții luna viitoare, unde simți că a fost problema luna asta și unde te-ai blocat? Nu trebuie să sune perfect — important e să rămână scris, ca să putem vedea împreună ce merită schimbat.</p>' +
+            '<p class="goals-for">Pentru ' + escapeHtml(nextMonthLabel()) + "</p>" +
+            '<div class="goals-field"><label for="goal-want">Ce vreau să obțin</label>' +
+              '<textarea class="input" id="goal-want" rows="4" maxlength="2000" placeholder="Obiectivele tale pentru luna viitoare…">' + escapeHtml(g.want) + "</textarea></div>" +
+            '<div class="goals-field"><label for="goal-problem">Unde a fost problema</label>' +
+              '<textarea class="input" id="goal-problem" rows="4" maxlength="2000" placeholder="Ce nu a mers luna asta, din punctul tău de vedere…">' + escapeHtml(g.problem) + "</textarea></div>" +
+            '<div class="goals-field"><label for="goal-stuck">Unde m-am blocat</label>' +
+              '<textarea class="input" id="goal-stuck" rows="4" maxlength="2000" placeholder="Unde te-ai împotmolit și ai vrea o mână de ajutor…">' + escapeHtml(g.stuck) + "</textarea></div>" +
+            '<div class="goals-actions">' +
+              '<button type="button" class="btn-primary" id="goals-save">Salvează</button>' +
+              status +
+            "</div>" +
+          "</div>" +
+        "</section>"
+      );
+    }
+
     function renderPanel() {
       var html = "";
       if (state.tab === "daily") html += renderDayBar();
@@ -1575,6 +1683,7 @@
       });
 
       if (state.tab === "weekly") html += renderQuestions();
+      if (state.tab === "monthly") html += renderGoals();
 
       document.getElementById("panel").innerHTML = html;
       document.getElementById("panel").setAttribute("aria-labelledby", "tab-" + state.tab);
@@ -1687,11 +1796,29 @@
     });
 
     var modal = document.getElementById("reset-modal");
+    document.getElementById("panel").addEventListener("click", function (e) {
+      if (e.target.id !== "goals-save") return;
+      if (!state.goals) state.goals = {};
+      var key = monthKey();
+      var want = (document.getElementById("goal-want") || {}).value || "";
+      var problem = (document.getElementById("goal-problem") || {}).value || "";
+      var stuck = (document.getElementById("goal-stuck") || {}).value || "";
+      state.goals[key] = { want: want, problem: problem, stuck: stuck, savedAt: new Date().toISOString() };
+      saveState();
+      var status = document.getElementById("goals-status");
+      if (status) {
+        status.className = "goals-status is-saved";
+        status.textContent = "Salvat ✓ · " + formatSavedAt(state.goals[key].savedAt);
+      }
+    });
+
     document.getElementById("btn-reset").addEventListener("click", function () {
       var label = tabConfig().label;
       var extra = state.tab === "weekly"
         ? " Întrebările de mentorat rămân neschimbate."
-        : " Tabelul de testări rămâne neschimbat.";
+        : state.tab === "monthly"
+          ? " Obiectivele lunii următoare rămân neschimbate."
+          : " Tabelul de testări rămâne neschimbat.";
       document.getElementById("reset-copy").textContent =
         "Toate bifele din lista „" + label + "” vor fi debifate." + extra;
       modal.hidden = false;
@@ -1801,6 +1928,7 @@
       roasReal: roasReal,
       formatNum: formatNum,
       addQuestion: addQuestion,
+      monthKey: monthKey,
       state: function () { return state; },
       renderPanel: renderPanel,
       saveState: saveState

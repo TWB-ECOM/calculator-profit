@@ -1256,7 +1256,7 @@
     }
 
     function renderDetails(item) {
-      if (!item.details) return "";
+      return ""; // detaliile expandabile au fost scoase (v4)
       var d = item.details;
       var blocks = "";
       if (d.how) blocks += '<div class="detail-block"><h4>Cum</h4><p>' + escapeHtml(d.how) + "</p></div>";
@@ -1268,7 +1268,7 @@
     function renderTask(item) {
       var done = isChecked(item.id);
       var open = !!state.open[item.id];
-      var hasDetails = !!item.details;
+      var hasDetails = false;
       var classes = "task" + (done ? " is-done" : "") + (open ? " is-open" : "");
       var chevron = hasDetails
         ? '<button type="button" class="chevron" data-expand="' + escapeHtml(item.id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="details-' + escapeHtml(item.id) + '" aria-label="Arată detalii"><span class="visually-hidden"></span>' + chevronSvg + "</button>"

@@ -704,6 +704,153 @@
     }
 
     .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+    .questions {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: var(--bg);
+      padding: 12px;
+    }
+
+    .question-add {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+
+    .question-add .input,
+    .question-item .q-edit {
+      flex: 1 1 180px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 10px 12px;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      min-height: 44px;
+      outline: none;
+    }
+
+    .question-add .input:focus,
+    .question-item .q-edit:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 20%, transparent);
+    }
+
+    .question-add .btn-primary { flex: 0 0 auto; min-height: 44px; }
+
+    .question-list {
+      list-style: none;
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .question-item {
+      display: grid;
+      grid-template-columns: 44px 1fr auto auto;
+      align-items: center;
+      gap: 0 4px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      min-height: 48px;
+      padding-right: 4px;
+    }
+
+    .question-item.is-editing {
+      grid-template-columns: 44px 1fr auto auto;
+    }
+
+    .question-item .question-text {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.4;
+      padding: 8px 6px 8px 0;
+      min-width: 0;
+    }
+
+    .question-item.is-done .question-text {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 1px;
+    }
+
+    .question-item input[type="checkbox"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      border: 1.5px solid var(--line);
+      border-radius: 0.35rem;
+      background: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .question-item input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .question-item input[type="checkbox"]:checked::after {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid var(--accent-ink);
+      border-bottom: 2px solid var(--accent-ink);
+      transform: rotate(-45deg) translate(0.5px, -1px);
+    }
+
+    .question-item .q-btn {
+      padding: 8px 10px;
+      min-height: 36px;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+
+    .question-empty {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      padding: 4px 2px;
+    }
+
+    .link-clear {
+      appearance: none;
+      display: inline-block;
+      margin-top: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 0;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .link-clear:hover { color: var(--danger); }
+
+    .link-clear:disabled {
+      opacity: 0.45;
+      cursor: default;
+      text-decoration: none;
+    }
+
+    @media (max-width: 560px) {
+      .question-item,
+      .question-item.is-editing {
+        grid-template-columns: 44px 1fr auto;
+        grid-template-rows: auto auto;
+      }
+      .question-item .row-del { grid-column: 3; grid-row: 1; }
+      .question-item .q-btn { grid-column: 2 / 4; grid-row: 2; margin: 0 6px 8px 0; }
+      .question-item .q-edit { grid-column: 2 / 4; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition: none !important;
@@ -724,7 +871,7 @@
           <span class="brand-sub">Academy</span>
         </span>
       </div>
-      <p class="badge">Propunere v2</p>
+      <p class="badge">Propunere v5</p>
       <h1>Checklist Elevi</h1>
       <p class="lede">Task-urile zilnice, săptămânale și lunare pentru magazinul tău COD. Bifează pe măsură ce termini, iar bifele rămân salvate pe acest dispozitiv.</p>
     </div>
@@ -758,11 +905,11 @@
   </main>
 
   <footer>
-    <p>Bifele și tabelul de testări se salvează doar pe acest dispozitiv (localStorage). La început de zi, săptămână sau lună, apasă <strong>Resetează</strong> — tabelul de testări nu se șterge odată cu bifele.</p>
+    <p>Bifele, tabelul de testări și întrebările de mentorat se salvează doar pe acest dispozitiv (localStorage). <strong>Resetează</strong> debifează doar task-urile; tabelul de testări și întrebările rămân.</p>
     <p>Task-urile se editează în lista <strong>TASKS</strong> din acest fișier. Calculatorul de profit:
       <a href="https://twb-ecom.github.io/calculator-profit/" target="_blank" rel="noopener">twb-ecom.github.io/calculator-profit</a>.
     </p>
-    <p>ECOMASCEND ACADEMY · Propunere v2, pentru site-ul de mentorat.</p>
+    <p>ECOMASCEND ACADEMY · Propunere v5, pentru site-ul de mentorat.</p>
   </footer>
 
   <div class="modal" id="reset-modal" hidden>
@@ -918,77 +1065,35 @@
         resetLabel: "Resetează săptămâna",
         sections: [
           {
-            title: "Performanță",
+            title: "Media",
             items: [
               {
-                id: "w-recap",
-                title: "Fă recapitularea săptămânii din Rezultate Vânzări",
-                summary: "Profit, ROAS, cheltuieli pe ads și ce produse au dus banii.",
-                details: {
-                  how: "Adună săptămâna din tab-ul Rezultate Vânzări: vânzări, ads, profit, ROAS per produs. Notează 2–3 concluzii, nu doar cifrele.",
-                  why: "Deciziile de scalare se iau pe o săptămână, nu pe o zi norocoasă.",
-                  tip: "Separă produsele care fac profit constant de cele care au avut un singur job bun."
-                }
+                id: "w-media-creatives",
+                title: "Creative noi",
+                summary: "Minim 2 video-uri noi pe produsul în stoc"
               },
               {
-                id: "w-decide",
-                title: "Decide ce ții, ce scalezi și ce oprești",
-                summary: "Pe baza rezultatelor, nu a impresiei."
+                id: "w-media-angle",
+                title: "Unghi nou + iterație la ce a mers"
               }
             ]
           },
           {
-            title: "Testare și research",
+            title: "Analize",
             items: [
               {
-                id: "w-test",
-                title: "Testează un produs nou sau un creative nou",
-                summary: "Doar după ce ai calculat profitul în Calculator.",
-                details: {
-                  how: "Alege un produs sau un unghi nou, calculează oferta în Calculator, urcă creatives-ul și pornește testul cu un buget controlat.",
-                  why: "Fără teste noi, rămâi dependent de 1–2 reclame care se vor satura.",
-                  tip: "Un test pe rând, măsurat. Nu porni cinci produse deodată dacă nu poți citi rezultatele."
-                }
+                id: "w-analyze-campaigns",
+                title: "Campanii active",
+                summary: "Închizi ce nu merge"
               },
               {
-                id: "w-competitors",
-                title: "Analizează 2–3 competitori din Ads Library",
-                summary: "Oferte, prețuri, unghiuri — ce merită testat și la tine."
+                id: "w-analyze-competitors",
+                title: "Competitori",
+                summary: "Hooks, unghiuri, CTA"
               },
               {
-                id: "w-roi",
-                title: "Actualizează ROI % în tab-ul Produse",
-                summary: "Pentru testele din săptămâna asta, ca să ai istoricul clar."
-              }
-            ]
-          },
-          {
-            title: "Stoc și mentorat",
-            items: [
-              {
-                id: "w-import",
-                title: "Actualizează tab-ul Importuri și planifică stocul",
-                summary: "Comenzi către furnizor, termene și ce trebuie să ajungă săptămâna viitoare.",
-                details: {
-                  how: "Intră în tab-ul Importuri, actualizează ce a plecat și ce urmează să ajungă, apoi decide dacă trebuie să reaprovisionezi produsele care se vând.",
-                  why: "Un produs care scalează fără stoc se oprește exact când începe să facă bani.",
-                  tip: "Ține cont de timpul de import, nu doar de stocul de azi."
-                }
-              },
-              {
-                id: "w-call",
-                title: "Participă la apelul de mentorat cu întrebări pregătite",
-                summary: "Scrie din timp ce nu e clar, ca să nu pleci fără răspuns.",
-                details: {
-                  how: "Înainte de apel, scrie 2–3 întrebări concrete: un produs, o campanie, o problemă de stoc, de retur sau de tracking.",
-                  why: "Apelul merită dacă pleci cu o decizie, nu doar cu un rezumat.",
-                  tip: "O captură sau un rând din sheet ajută mai mult decât o întrebare vagă de tipul „nu merge ads-ul”."
-                }
-              },
-              {
-                id: "w-customers",
-                title: "Verifică reclamațiile și timpul de răspuns la clienți",
-                summary: "Ce se repetă e un semnal: produs, livrare sau comunicare."
+                id: "w-analyze-returns",
+                title: "Rata de retur pe produse"
               }
             ]
           }
@@ -1183,17 +1288,18 @@
     function loadState() {
       try {
         var raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { checks: {}, tests: {}, open: {}, tab: "daily", day: todayJsDay() };
+        if (!raw) return { checks: {}, tests: {}, open: {}, questions: [], tab: "daily", day: todayJsDay() };
         var data = JSON.parse(raw);
         return {
           checks: data.checks || {},
           tests: data.tests || {},
           open: data.open || {},
+          questions: Array.isArray(data.questions) ? data.questions : [],
           tab: data.tab === "weekly" || data.tab === "monthly" ? data.tab : "daily",
           day: typeof data.day === "number" ? data.day : todayJsDay()
         };
       } catch (e) {
-        return { checks: {}, tests: {}, open: {}, tab: "daily", day: todayJsDay() };
+        return { checks: {}, tests: {}, open: {}, questions: [], tab: "daily", day: todayJsDay() };
       }
     }
 
@@ -1202,6 +1308,7 @@
         checks: state.checks,
         tests: state.tests,
         open: state.open,
+        questions: state.questions || [],
         tab: state.tab,
         day: state.day
       }));
@@ -1395,6 +1502,64 @@
       );
     }
 
+
+    function newQuestionId() {
+      return "q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function addQuestion(text) {
+      text = String(text || "").trim();
+      if (!text) return false;
+      if (!state.questions) state.questions = [];
+      state.questions.push({ id: newQuestionId(), text: text, done: false });
+      state.editingQuestion = null;
+      saveState();
+      return true;
+    }
+
+    function renderQuestions() {
+      var list = state.questions || [];
+      var items = "";
+      if (!list.length) {
+        items = '<li class="question-empty">Nicio întrebare încă. Adaugă ce vrei să întrebi la apelul de grup.</li>';
+      } else {
+        list.forEach(function (q) {
+          var editing = state.editingQuestion === q.id;
+          var cls = "question-item" + (q.done ? " is-done" : "") + (editing ? " is-editing" : "");
+          var body;
+          if (editing) {
+            body =
+              '<input class="input q-edit" id="q-edit-' + escapeHtml(q.id) + '" type="text" maxlength="400" value="' + escapeHtml(q.text) + '" aria-label="Editează întrebarea">' +
+              '<button type="button" class="btn-primary q-btn" data-q-save="' + escapeHtml(q.id) + '">Salvează</button>';
+          } else {
+            body =
+              '<span class="question-text">' + escapeHtml(q.text) + "</span>" +
+              '<button type="button" class="btn-ghost q-btn" data-q-edit="' + escapeHtml(q.id) + '">Modifică</button>';
+          }
+          items +=
+            '<li class="' + cls + '" data-qid="' + escapeHtml(q.id) + '">' +
+              '<div class="task-check"><input type="checkbox" id="qchk-' + escapeHtml(q.id) + '" ' + (q.done ? "checked" : "") + ' aria-label="Marchează întrebarea ca abordată"></div>' +
+              body +
+              '<button type="button" class="row-del" data-q-del="' + escapeHtml(q.id) + '" aria-label="Șterge întrebarea">×</button>' +
+            "</li>";
+        });
+      }
+      var hasDone = list.some(function (q) { return q.done; });
+      return (
+        '<section class="section questions-section">' +
+          '<h2 class="section-title">Întrebări pentru apelurile de grup de mentorat</h2>' +
+          '<div class="questions">' +
+            '<form class="question-add" id="question-form">' +
+              '<input class="input" id="question-input" type="text" maxlength="400" placeholder="Adaugă o întrebare pentru apel…" autocomplete="off" aria-label="Întrebare nouă">' +
+              '<button type="submit" class="btn-primary" id="question-add">Adaugă</button>' +
+            "</form>" +
+            '<ul class="question-list" id="question-list">' + items + "</ul>" +
+            '<button type="button" class="link-clear" id="clear-checked-questions"' + (hasDone ? "" : " disabled") + ">Șterge întrebările bifate</button>" +
+          "</div>" +
+        "</section>"
+      );
+    }
+
     function renderPanel() {
       var html = "";
       if (state.tab === "daily") html += renderDayBar();
@@ -1418,6 +1583,8 @@
       if (state.tab === "daily" && [3, 4, 5].indexOf(state.day) < 0) {
         html += '<p class="testing-note">Tabelul Rezultate testări apare doar miercuri, joi și vineri. Alege una dintre aceste zile ca să-l completezi.</p>';
       }
+
+      if (state.tab === "weekly") html += renderQuestions();
 
       document.getElementById("panel").innerHTML = html;
       document.getElementById("panel").setAttribute("aria-labelledby", "tab-" + state.tab);
@@ -1532,8 +1699,11 @@
     var modal = document.getElementById("reset-modal");
     document.getElementById("btn-reset").addEventListener("click", function () {
       var label = tabConfig().label;
+      var extra = state.tab === "weekly"
+        ? " Întrebările de mentorat rămân neschimbate."
+        : " Tabelul de testări rămâne neschimbat.";
       document.getElementById("reset-copy").textContent =
-        "Toate bifele din lista „" + label + "” vor fi debifate. Tabelul de testări rămâne neschimbat.";
+        "Toate bifele din lista „" + label + "” vor fi debifate." + extra;
       modal.hidden = false;
       document.getElementById("reset-confirm").focus();
     });
@@ -1546,6 +1716,90 @@
       modal.hidden = true;
       renderPanel();
     });
+    document.getElementById("panel").addEventListener("submit", function (e) {
+      if (e.target.id !== "question-form") return;
+      e.preventDefault();
+      var input = document.getElementById("question-input");
+      if (addQuestion(input && input.value)) {
+        renderPanel();
+        var next = document.getElementById("question-input");
+        if (next) next.focus();
+      }
+    });
+
+    document.getElementById("panel").addEventListener("click", function (e) {
+      var editBtn = e.target.closest("[data-q-edit]");
+      if (editBtn) {
+        state.editingQuestion = editBtn.getAttribute("data-q-edit");
+        renderPanel();
+        var field = document.getElementById("q-edit-" + state.editingQuestion);
+        if (field) { field.focus(); field.select(); }
+        return;
+      }
+      var saveBtn = e.target.closest("[data-q-save]");
+      if (saveBtn) {
+        var sid = saveBtn.getAttribute("data-q-save");
+        var field = document.getElementById("q-edit-" + sid);
+        var text = field ? field.value.trim() : "";
+        if (!text) return;
+        (state.questions || []).forEach(function (q) {
+          if (q.id === sid) q.text = text;
+        });
+        state.editingQuestion = null;
+        saveState();
+        renderPanel();
+        return;
+      }
+      var delBtn = e.target.closest("[data-q-del]");
+      if (delBtn) {
+        var did = delBtn.getAttribute("data-q-del");
+        state.questions = (state.questions || []).filter(function (q) { return q.id !== did; });
+        if (state.editingQuestion === did) state.editingQuestion = null;
+        saveState();
+        renderPanel();
+        return;
+      }
+      if (e.target.id === "clear-checked-questions") {
+        state.questions = (state.questions || []).filter(function (q) { return !q.done; });
+        saveState();
+        renderPanel();
+      }
+    });
+
+    document.getElementById("panel").addEventListener("change", function (e) {
+      if (e.target.type === "checkbox" && e.target.id && e.target.id.indexOf("qchk-") === 0) {
+        var qid = e.target.id.slice(5);
+        (state.questions || []).forEach(function (q) {
+          if (q.id === qid) q.done = e.target.checked;
+        });
+        saveState();
+        var item = e.target.closest(".question-item");
+        if (item) item.classList.toggle("is-done", e.target.checked);
+        var clearBtn = document.getElementById("clear-checked-questions");
+        if (clearBtn) clearBtn.disabled = !(state.questions || []).some(function (q) { return q.done; });
+      }
+    });
+
+    document.getElementById("panel").addEventListener("keydown", function (e) {
+      if (!e.target.classList.contains("q-edit")) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        var sid = e.target.id.replace("q-edit-", "");
+        var text = e.target.value.trim();
+        if (!text) return;
+        (state.questions || []).forEach(function (q) {
+          if (q.id === sid) q.text = text;
+        });
+        state.editingQuestion = null;
+        saveState();
+        renderPanel();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        state.editingQuestion = null;
+        renderPanel();
+      }
+    });
+
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !modal.hidden) modal.hidden = true;
     });
@@ -1556,6 +1810,7 @@
       cpaReal: cpaReal,
       roasReal: roasReal,
       formatNum: formatNum,
+      addQuestion: addQuestion,
       state: function () { return state; },
       renderPanel: renderPanel,
       saveState: saveState
